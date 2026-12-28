@@ -2,13 +2,18 @@
   margin-top: 64px; /* Adjust for the height of the header */
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  display: grid; /* image et contenu superposés dans la même cellule */
+}
+
+.homeContainer > * {
+  grid-area: 1 / 1;
+}
+
+.homeImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  contain: size; /* la hauteur est donnée par le contenu, pas par l'image */
 }
 
 .homeContainer h2 {
@@ -63,10 +68,6 @@
     margin: auto;
 }
 
-
-.homeContainer img {
-    height: 100svh;
-}
 
 .blackFilter{
     height: 100svh;
@@ -153,7 +154,7 @@ section {
     .homeContainer {
       margin-top: 0;
       height: calc(100vh - 112px); /* Full height */
-      align-items: unset;
+      grid-template-rows: 100%;
     }
     .homeContainer h2 {
       font-size: 2.5rem;
@@ -173,6 +174,7 @@ section {
         margin-bottom: 1rem;
     }
     .blackFilter{
+        height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import type { ResponsiveImage } from "../types/images";
 import "../assets/styles/prestations.css";
 import "../assets/styles/progress.css";
 import "../assets/styles/popUp.css";
@@ -6,7 +7,7 @@ import "../assets/styles/popUp.css";
 type PrestationProps = {
   prestation: {
     name: string;
-    image: string[];
+    image: ResponsiveImage[];
     imageAlt: string[];
     description: string;
   };
@@ -78,10 +79,14 @@ export default function Prestation({ prestation }: PrestationProps) {
           />
       }
       <img
-        src={prestation.image[index]}
+        sizes="(min-width: 980px) 36vw, 300px"
+        srcSet={prestation.image[index].srcSet}
+        src={prestation.image[index].src}
+        width={prestation.image[index].width}
+        height={prestation.image[index].height}
         alt={prestation.imageAlt[index]}
         className="presta-image"
-        loading="lazy"
+        fetchPriority="high"
         onClick={() => {
             setPopupIndex(index);
             setIsPopupOpen(true);
@@ -122,7 +127,7 @@ export default function Prestation({ prestation }: PrestationProps) {
       />
 }
       <img
-        src={prestation.image[popupIndex]}
+        src={prestation.image[popupIndex].src}
         alt={prestation.imageAlt[popupIndex]}
         className="popup-image fade-image"
       />

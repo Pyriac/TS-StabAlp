@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import type { ResponsiveImage } from "../types/images";
 import "../assets/styles/prestations.css";
 import "../assets/styles/progress.css";
 import "../assets/styles/popUp.css";
@@ -7,7 +8,7 @@ import "../assets/styles/realisation.css"
 type RealisationProps = {
   realisation: {
     name: string;
-    image: string[];
+    image: ResponsiveImage[];
     imageAlt: string[];
     description: string;
     localisation: string;
@@ -81,10 +82,14 @@ export default function Realisation({ realisation }: RealisationProps) {
           />
       }
       <img
-        src={realisation.image[index]}
+        sizes="(min-width: 980px) 36vw, 300px"
+        srcSet={realisation.image[index].srcSet}
+        src={realisation.image[index].src}
+        width={realisation.image[index].width}
+        height={realisation.image[index].height}
         alt={realisation.imageAlt[index]}
         className="presta-image"
-        loading="lazy"
+        fetchPriority="high"
         onClick={() => {
             setPopupIndex(index);
             setIsPopupOpen(true);
@@ -127,7 +132,7 @@ export default function Realisation({ realisation }: RealisationProps) {
       />
 }
       <img
-        src={realisation.image[popupIndex]}
+        src={realisation.image[popupIndex].src}
         alt={realisation.imageAlt[popupIndex]}
         className="popup-image fade-image"
       />
