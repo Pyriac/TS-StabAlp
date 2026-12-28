@@ -1,10 +1,16 @@
-import "../assets/styles/home.css";
-import "../assets/styles/button.css";
 import Back from "../assets/images/background.webp?hero";
 import Portrait from "../assets/images/Portrait_Laurent_Pineau.jpg?portrait";
 import Cabestan from "../assets/images/Logo_Cabestan.png?logo";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
+import { pageMeta } from "../seo";
 import ScrollTopButton from "../components/ScrollTopButton";
+
+export const meta = () =>
+  pageMeta({
+    path: "/",
+    title: "Stab'Alp | Laurent Pineau - expert bâtiment d'élevage en Auvergne-Rhône-Alpes",
+    description: "Conseil en bâtiment agricole depuis 1996. Stab'Alp accompagne vos projets de construction et rénovation de bâtiments d’élevage.",
+  });
 
 export default function Home() {
   return (

@@ -1,4 +1,11 @@
-import "../assets/styles/innovations.css";
+import { pageMeta } from "../seo";
+
+export const meta = () =>
+  pageMeta({
+    path: "/innovations",
+    title: "Innovations bâtiment agricole – Stab'Alp | Laurent Pineau",
+    description: "Laurent Pineau propose des solutions innovantes pour la construction et la rénovation de bâtiments d’élevage.",
+  });
 
 export default function Innovations() {
     return (

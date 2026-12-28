@@ -1,4 +1,12 @@
 import GoogleMapEmbed from "../components/GoogleMapEmbed"
+import { pageMeta } from "../seo";
+
+export const meta = () =>
+  pageMeta({
+    path: "/contact",
+    title: "Contact – Laurent Pineau | Stab'Alp bâtiment d’élevage",
+    description: "Contactez Laurent Pineau, conseiller en bâtiment d’élevage, pour vos projets agricoles en Auvergne-Rhône-Alpes.",
+  });
 
 export default function Contact() {
     return (

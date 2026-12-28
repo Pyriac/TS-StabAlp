@@ -1,5 +1,11 @@
 .main-prestations {
     margin-top: 64px;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .presta-article-carte {
@@ -129,6 +135,7 @@
   @media (min-width: 980px) {
 .main-prestations {
   margin-top: 0;
+  width: calc(100% - 112px);
    min-height: calc(100vh - 181px);
    justify-content: center;
 }

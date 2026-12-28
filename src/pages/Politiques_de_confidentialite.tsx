@@ -1,3 +1,12 @@
+import { pageMeta } from "../seo";
+
+export const meta = () =>
+  pageMeta({
+    path: "/politique-de-confidentialite",
+    title: "Politique de confidentialité | Stab'Alp",
+    description: "Stab'Alp est un bureau d'études spécialisé en bâtiments d’élevage, fondé par Laurent Pineau.",
+  });
+
 export default function PolitiqueDeConfidentialite() {
   return (
     <div className="politique-container">
