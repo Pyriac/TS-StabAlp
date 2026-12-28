@@ -1,3 +1,4 @@
+import type { Realisation } from "../../types/content";
 import Verthemex1 from "../images/verthemex/Verthemex1.webp?photo"
 import Verthemex2 from "../images/verthemex/Verthemex2.webp?photo"
 import Verthemex3 from "../images/verthemex/Verthemex3.webp?photo"
@@ -32,8 +33,9 @@ import LaRiviereEnverse2 from "../images/la_riviere_enverse/LaRiviereEnverse2.we
 import LaRiviereEnverse3 from "../images/la_riviere_enverse/LaRiviereEnverse3.webp?photo"
 import LaRiviereEnverse4 from "../images/la_riviere_enverse/LaRiviereEnverse4.webp?photo"
 
-const realisations = [
+const realisations: Realisation[] = [
     {
+      slug: "stabulation-verthemex-avant-pays-savoyard",
       name: "Stabul Av.Pays 73",
       image: [Verthemex1, Verthemex2, Verthemex3, Verthemex4, Verthemex5, Verthemex6],
       imageAlt:
@@ -45,11 +47,12 @@ const realisations = [
          "salle de traite de plain pied avec pont basculant pour la sortie des vaches"
 ],
         localisation : "commune de Verthemex",
-        subTitle : "stabulation vaches laitières dans l'Avant pays savoyard (73)",
+        subTitle : "Stabulation vaches laitières dans l'Avant pays savoyard (73)",
       description:
-        "stabulation vaches laitières dans l'Avant pays savoyard (73) stabulation libre en logettes caillebotis pour 49 vaches laitières. Bâtiment bois, pas de grange, salle de traite épi de plain pied avec pont basculant.",
+        "Stabulation libre en logettes caillebotis pour 49 vaches laitières. Bâtiment bois, pas de grange, salle de traite épi de plain pied avec pont basculant.",
     },
     {
+        slug: "stabulation-hauteluce-beaufortain",
         name: "Stabul Beaufortain",
         image: [Hauteluce1, Hauteluce2, Hauteluce3, Hauteluce4, Hauteluce5, Hauteluce6],
         imageAlt:
@@ -61,11 +64,12 @@ const realisations = [
            "Intérieur d'une grange, stockage de foin vrac avec séchage en grange, le pan Sud du toit est doublé en OSB pour capter l'air chaud entre la tôle et les pannes. L'air récupéré dans cet espace est chaud et permet de sécher le foin plus rapidement par Laurent Pineau, conseiller bâtiments d'élevage Stab'Alp"
   ],
           localisation : "commune de Hauteluce",
-          subTitle : "Batiment vaches laitières dans le Beaufortain (73)",
+          subTitle : "Bâtiment vaches laitières dans le Beaufortain (73)",
         description:
           "Stabulation libre pour 40 vaches laitières avec grange au-dessus. Caniveaux à lisier flottant sous les caillebotis et fosse extérieure couverte. Séchage en grange",
       },
       {
+        slug: "stabulation-les-chapelles-tarentaise",
         name: "Stabul Tarentaise",
         image: [LesChapelles1, LesChapelles2, LesChapelles3, LesChapelles4, LesChapelles5],
         imageAlt:
@@ -75,12 +79,13 @@ const realisations = [
            "stabulation libre en logettes caillebotis avec plancher sur salle de traite arrière, distribution de concentrés en salle de traite ",
            "Nurserie en box collectifs paillés par Laurent Pineau, conseiller bâtiment d'élevage Stab'Alp"       
   ],
-          localisation : "commune de Les chapelles",
+          localisation : "commune de Les Chapelles",
           subTitle : "Stabulation vaches laitières en montagne, Tarentaise (73)",
         description:
-          "stabulation 75 places sur caillebotis avec salle de traite par l'arrière 2 x 6 postes. Grange en bout et sur bloc traite. Nurserie en appentis du bâtiment",
+          "Stabulation 75 places sur caillebotis avec salle de traite par l'arrière 2 x 6 postes. Grange en bout et sur bloc traite. Nurserie en appentis du bâtiment",
       },
       {
+        slug: "stabulation-thones-aravis",
         name: "Stabul Aravis",
         image: [Thones1, Thones2, Thones3, Thones4],
         imageAlt:
@@ -95,6 +100,7 @@ const realisations = [
           "Stabulation 65 vaches laitières en logettes paillées. Grange en L avec griffe à fourrage circulant sur le couloir d'alimentation. Pailleuse suspendue",
       },
       {
+        slug: "stabulation-mures-albanais",
         name: "Stabul Albanais (74)",
         image: [Mures1, Mures2, Mures3, Mures4, Mures5],
         imageAlt:
@@ -110,6 +116,7 @@ const realisations = [
           "Stabulation logettes caillebotis 120 places avec aire raclée par aspirateur à lisier. Salle de traite épi 2 x 10. Aire extérieure non couverte sur caillebotis en prolongement de l'aire d'attente",
       },
       {
+        slug: "etable-entravee-bourg-saint-maurice-tarentaise",
         name: "Entravée Tarentaise",
         image: [BourgSaintMaurice1, BourgSaintMaurice2, BourgSaintMaurice3],
         imageAlt:
@@ -123,6 +130,7 @@ const realisations = [
           "Etable entravée lisier 80 places, fosse sous l'étable. Traite au lactoduc avec rail pour porter les griffes. Grange en bout",
       },
       {
+        slug: "chevrerie-la-riviere-enverse",
         name: "Chèvrerie Vallée Verte (74)",
         image: [LaRiviereEnverse1, LaRiviereEnverse2, LaRiviereEnverse3, LaRiviereEnverse4],
         imageAlt:

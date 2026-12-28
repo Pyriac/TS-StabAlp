@@ -54,15 +54,20 @@ export default function NavBar() {
           Laurent Pineau - Conseiller bâtiment d&apos;élevage depuis 1996
         </h3>
         <nav>
-          <div
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={menuState === "menuNav-show"}
+            aria-controls="menu-mobile"
             onClick={handleMenuClick}
             className={`burger ${menuState === "menuNav-show" ? "open" : ""}`}
           >
             <span />
             <span />
             <span />
-          </div>
+          </button>
           <div
+            id="menu-mobile"
             className={menuState}
             style={{
               background: menuState === "menuNav-show" ? "#fff" : "none",

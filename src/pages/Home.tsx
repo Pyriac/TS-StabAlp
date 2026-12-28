@@ -26,16 +26,16 @@ export default function Home() {
           fetchPriority="high"
           alt="Bâtiment d'élevage en bois dans une prairie, au pied des montagnes"
         />
-        <div itemScope itemType="https://schema.org/LocalBusiness" className="blackFilter">
+        <div className="blackFilter">
           <h2>Conseil en bâtiment d'élevage depuis 1996</h2>
           <h3>Spécialiste en bâtiment agricole de montagne</h3>
           <p>
-            <span itemProp="name">Stab' Alp</span> est un <span itemProp="description">bureau d'études spécialisé dans le conseil en
-            bâtiment d'élevage.</span> Je vous accompagne dans la conception de vos
+            Stab' Alp est un bureau d'études spécialisé dans le conseil en
+            bâtiment d'élevage. Je vous accompagne dans la conception de vos
             projets de construction, de rénovation ou de mise aux normes de vos
             bâtiments agricoles.
             <br />
-            <span itemProp="areaServed"><strong>Zone d’intervention&nbsp;: Auvergne – Rhône-Alpes</strong></span>
+            <strong>Zone d’intervention&nbsp;: Auvergne – Rhône-Alpes</strong>
              
           </p>
           <div className="button button-header-home rectangle">

@@ -24,10 +24,10 @@ export default function MentionsLegales() {
         </p>
         <h2>Hébergement du site</h2>
         <p>
-        Hostinger International Ltd <br/>
-        Adresse : 61 Lordou Vironos Street, 6023 Larnaca, Chypre <br/>
-        Site web : https://www.hostinger.fr  <br/>
-        Support : https://www.hostinger.fr/contact 
+        Netlify, Inc. <br/>
+        Adresse : 101 2nd Street, San Francisco, CA 94105, États-Unis <br/>
+        Site web : https://www.netlify.com  <br/>
+        Support : https://www.netlify.com/support
         </p>
         <h2>Crédits</h2>
         <p>
