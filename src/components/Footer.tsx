@@ -1,4 +1,4 @@
-import Logo from "../assets/images/logo-white.png";
+import Logo from "../assets/images/logo-white.png?logo";
 import "../assets/styles/footer.css";
 
 export default function Footer() {
@@ -6,7 +6,7 @@ export default function Footer() {
     <footer>
       <div className="footerContainer">
         <div className="footerContact">
-        <img src={Logo} alt="Logo de Stab' Alp société de conseil en bâtiment d'èlevage" />
+        <img sizes="150px" srcSet={Logo.srcSet} src={Logo.src} width={Logo.width} height={Logo.height} loading="lazy" alt="Logo de Stab' Alp société de conseil en bâtiment d'èlevage" />
         <p>Laurent Pineau</p>
         <p>Conseiller agricole</p>
         <div className="phone">

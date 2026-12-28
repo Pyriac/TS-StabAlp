@@ -1,5 +1,27 @@
+/* Polices hébergées localement (sous-ensemble latin, suffisant pour le français) */
+@font-face {
+  font-family: "Jura";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/jura/files/jura-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kadwa";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/kadwa/files/kadwa-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kadwa";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("@fontsource/kadwa/files/kadwa-latin-700-normal.woff2") format("woff2");
+}
+
 /* Reset CSS */
-@import url("https://fonts.googleapis.com/css2?family=Jura&family=Kadwa&display=swap");
 * {
   margin: 0;
   padding: 0;
@@ -24,6 +46,11 @@ body {
 img, picture, video, canvas, svg {
   display: block;
   max-width: 200%;
+}
+
+/* Les attributs width/height servent au ratio, pas à la taille affichée */
+img {
+  height: auto;
 }
 
 button, input, textarea, select {

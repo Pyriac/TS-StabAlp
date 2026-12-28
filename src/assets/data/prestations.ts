@@ -1,16 +1,16 @@
-import permisImage from "../images/stab_permis.webp";
-import dexelImage from "../images/DEXEL_stab.webp";
-import defaultImage from "../images/defaultImage_Stab.png";
-import installationClassee1 from "../images/installation-classee1.webp";
-import plan1 from "../images/plan1.webp";
-import plan2 from "../images/plan2.webp";
-import plan3 from "../images/plan3.webp";
-import plan4 from "../images/plan4.webp";
-import esquisse1 from "../images/esquisse1.webp";
-import esquisse2 from "../images/esquisse2.webp";
-import esquisse3 from "../images/esquisse3.webp";
-import chiffrage1 from "../images/chiffrage1.webp";
-import chiffrage2 from "../images/chiffrage2.webp";
+import permisImage from "../images/stab_permis.webp?photo";
+import dexelImage from "../images/DEXEL_stab.webp?photo";
+import defaultImage from "../images/defaultImage_Stab.png?photo";
+import installationClassee1 from "../images/installation-classee1.webp?photo";
+import plan1 from "../images/plan1.webp?photo";
+import plan2 from "../images/plan2.webp?photo";
+import plan3 from "../images/plan3.webp?photo";
+import plan4 from "../images/plan4.webp?photo";
+import esquisse1 from "../images/esquisse1.webp?photo";
+import esquisse2 from "../images/esquisse2.webp?photo";
+import esquisse3 from "../images/esquisse3.webp?photo";
+import chiffrage1 from "../images/chiffrage1.webp?photo";
+import chiffrage2 from "../images/chiffrage2.webp?photo";
 const prestations = [
   {
     name: "Plans et esquisses",
@@ -60,7 +60,7 @@ const prestations = [
   {
     name: "Diagnostic de site",
     image: defaultImage,
-    imageAlt: "Default Image",
+    imageAlt: "Logo de Stab'Alp",
     description:
       "Le diagnostic de site fait le point sur les contraintes règlementaires, environnementales et urbanistiques auxquelles sont soumis les bâtiments de l'exploitation. C'est un  état des lieux le plus exhaustif possible concernant les distances d'implantation des bâtiments par rapport aux habitations, aux cours d'eau, aux routes... Il permet aussi de vérifier si vos ouvrages de stockage de fumier ou de lisier présentent les durées nécessaires ou les capacités à réaliser lors d'un projet de construction neuve ou de mise aux normes.",
   },

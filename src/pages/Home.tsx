@@ -1,20 +1,25 @@
 import "../assets/styles/home.css";
 import "../assets/styles/button.css";
-import Back from "../assets/images/background.webp";
-import Portrait from "../assets/images/Portrait_Laurent_Pineau.jpg";
-import Cabestan from "../assets/images/Logo_Cabestan.png";
+import Back from "../assets/images/background.webp?hero";
+import Portrait from "../assets/images/Portrait_Laurent_Pineau.jpg?portrait";
+import Cabestan from "../assets/images/Logo_Cabestan.png?logo";
 import { Link } from "react-router-dom";
 import ScrollTopButton from "../components/ScrollTopButton";
 
 export default function Home() {
   return (
     <>
-      <div
-        className="homeContainer"
-        style={{
-          backgroundImage: `url(${Back})`,
-        }}
-      >
+      <div className="homeContainer">
+        <img
+          className="homeImage"
+          sizes="max(100vw, 146vh)"
+          srcSet={Back.srcSet}
+          src={Back.src}
+          width={Back.width}
+          height={Back.height}
+          fetchPriority="high"
+          alt="Bâtiment d'élevage en bois dans une prairie, au pied des montagnes"
+        />
         <div itemScope itemType="https://schema.org/LocalBusiness" className="blackFilter">
           <h2>Conseil en bâtiment d'élevage depuis 1996</h2>
           <h3>Spécialiste en bâtiment agricole de montagne</h3>
@@ -59,7 +64,12 @@ export default function Home() {
             </div>
             <div className="portrait">
               <img
-                src={Portrait}
+                sizes="(min-width: 980px) 250px, 150px"
+                srcSet={Portrait.srcSet}
+                src={Portrait.src}
+                width={Portrait.width}
+                height={Portrait.height}
+                loading="lazy"
                 alt="Portrait de Laurent Pineau, conseiller agricole de Stab'Alp"
               />
               <p>Laurent PINEAU</p>
@@ -122,7 +132,12 @@ export default function Home() {
           </p>
           <div className="cabestan">
             <img
-              src={Cabestan}
+              sizes="(min-width: 980px) 400px, 200px"
+              srcSet={Cabestan.srcSet}
+              src={Cabestan.src}
+              width={Cabestan.width}
+              height={Cabestan.height}
+              loading="lazy"
               alt="Logo de la coopérative d'entrepreneurs Cabestan"
             />
             <a

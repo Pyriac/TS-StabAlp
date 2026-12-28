@@ -4,7 +4,7 @@ export default function Innovations() {
     return (
       <>
       <section className="inno-main">
-        <h2 className="inno-first_title">Des références...</h2>
+        <h1 className="inno-first_title">Des références...</h1>
         <p>
           Un bâtiment agricole est toujours réalisé sur la base de références
           établies par les organismes de développement comme les Chambres

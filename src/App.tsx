@@ -6,9 +6,11 @@ import NavBar from "./components/NavBar";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-import "./assets/styles/app.css";
+import "./assets/styles/App.css";
 import "./assets/styles/titles.css";
 
+
+const SITE_URL = "https://stabalp.fr";
 
 function App() {
 
@@ -45,8 +47,8 @@ const baseJsonLD = {
   "@type": "LocalBusiness",
   "name": "Stab'Alp",
   "description": description,
-  "image": "https://stabalp.fr/assets/logo-DIRAi4Dq.png",
-  "url": "https://www.stabalp.fr",
+  "image": `${SITE_URL}/logo.png`,
+  "url": SITE_URL,
   "telephone": "+33 6 86 53 42 05",
   "email": "laurent.pineau73@gmail.com",
   "address": {
@@ -102,8 +104,9 @@ const jsonLD = location.pathname === "/prestations"
         <meta name="geo.placename" content="Lorcières" />
         <meta name="geo.position" content="44.957875622044206;3.2709880707845542" />
         <meta name="ICBM" content="44.957875622044206,3.2709880707845542" />
-        <meta property="og:url" content={`https://www.stabalp.fr${location.pathname}`} />
-        <meta property="og:image" content="https://www.stabalp.com/assets/images/Portrait_Laurent_Pineau.png" />
+        <meta property="og:url" content={`${SITE_URL}${location.pathname}`} />
+        <link rel="canonical" href={`${SITE_URL}${location.pathname}`} />
+        <meta property="og:image" content={`${SITE_URL}/og-image.jpg`} />
         <script type="application/ld+json">
           {JSON.stringify(jsonLD)}
         </script>

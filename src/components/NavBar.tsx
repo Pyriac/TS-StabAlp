@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import Logo from "../assets/images/logo.png";
+import Logo from "../assets/images/logo.png?logo";
 import Home from "../assets/images/Home.png";
 import Drawing_Compass from "../assets/images/Drawing_Compass.png";
 import Farm from "../assets/images/Farm.png";
@@ -37,7 +37,11 @@ export default function NavBar() {
         <Link className="logoLink" to={`/`} onClick={handleLogoClick}>
           <img
             className="logo"
-            src={Logo}
+            sizes="150px"
+            srcSet={Logo.srcSet}
+            src={Logo.src}
+            width={Logo.width}
+            height={Logo.height}
             alt="Logo représentant deux toits de maisons stylisés en noir avec des fenêtres blanches, au-dessus d'une courbe bleue symbolisant une rivière"
           />
         </Link>
@@ -85,7 +89,11 @@ export default function NavBar() {
           <div className="logo-wrapper">
             <img
               className="logo"
-              src={Logo}
+              sizes="150px"
+              srcSet={Logo.srcSet}
+              src={Logo.src}
+              width={Logo.width}
+              height={Logo.height}
               alt="Logo représentant deux toits de maisons stylisés en noir avec des fenêtres blanches, au-dessus d'une courbe bleue symbolisant une rivière"
             />
           </div>
