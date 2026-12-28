@@ -53,12 +53,17 @@ img {
   height: auto;
 }
 
+/* Repère visible pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
 button, input, textarea, select {
   font: inherit;
   color: inherit;
   background: none;
   border: none;
-  outline: none;
   padding: 0;
   margin: 0;
   appearance: none;

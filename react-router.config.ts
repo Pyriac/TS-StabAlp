@@ -1,6 +1,9 @@
-import { readdir, rename, rm, rmdir } from "node:fs/promises";
+import { readdir, rename, rm, rmdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Config } from "@react-router/dev/config";
+
+const SITE_URL = "https://stabalp.fr";
+const NOT_IN_SITEMAP = ["404", "mentions-legales", "politique-de-confidentialite"];
 
 export default {
   appDirectory: "src",
@@ -21,5 +24,19 @@ export default {
       await rmdir(folder).catch(() => {}); // dossier conservé s'il contient des sous-pages
     }
     await rm(join(client, "__spa-fallback.html"), { force: true });
+
+    const paths = pages
+      .map((page) => page.replace(/\\/g, "/").replace(/\/index\.html$/, ""))
+      .filter((path) => !NOT_IN_SITEMAP.includes(path))
+      .sort();
+    const urls = ["", ...paths].map((path) => `  <url><loc>${SITE_URL}/${path}</loc></url>`);
+    await writeFile(
+      join(client, "sitemap.xml"),
+      `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
+`,
+    );
   },
 } satisfies Config;

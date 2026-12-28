@@ -27,6 +27,26 @@
     border-radius: 20px;
 }
 
+.presta-zoom {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+}
+
+.presta-titre::first-letter {
+    text-transform: uppercase;
+}
+
+.detail-parent {
+    padding: 20px 0;
+}
+
+.presta-active,
+.presta-inactive {
+    font-size: 1.17em;
+    font-weight: bold;
+}
+
 .presta-section {
     display: flex;
     flex-wrap: wrap;
@@ -148,6 +168,15 @@
       width: 80%;
     }
 
+    .detail-parent {
+      padding: 40px 0;
+    }
+
+    .presta-zoom {
+      display: flex;
+      justify-content: center;
+    }
+
     .presta-image {
       height: 600px;
       max-width: 90%;
@@ -164,8 +193,23 @@
       align-items: center;
     }
 
+    /* Pastille claire : la flèche reste lisible sur toutes les photos */
     .nav-arrow {
       top: 650px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+    .nav-arrow::before {
+      margin-top: 4px;
+    }
+    .nav-arrow::after {
+      margin-bottom: 4px;
+    }
+    .nav-arrow::before,
+    .nav-arrow::after {
+      margin-left: 3px;
     }
     
     .nav-arrow::before,
