@@ -1,5 +1,5 @@
+import { Link } from "react-router";
 import Logo from "../assets/images/logo-white.png?logo";
-import "../assets/styles/footer.css";
 
 export default function Footer() {
   return (
@@ -27,17 +27,17 @@ export default function Footer() {
         </div>
         <div>
             <ul>
-                <li><a href="/">Accueil</a></li>
-                <li><a href="/prestations">Prestations</a></li>
-                <li><a href="/realisations">Réalisations</a></li>
-                <li><a href="/innovations">Innovations</a></li>
-                <li><a href="/contact">Contact</a></li>
+                <li><Link to="/">Accueil</Link></li>
+                <li><Link to="/prestations">Prestations</Link></li>
+                <li><Link to="/realisations">Réalisations</Link></li>
+                <li><Link to="/innovations">Innovations</Link></li>
+                <li><Link to="/contact">Contact</Link></li>
             </ul>
         </div>
         <p>© 2025 Stab'Alp - Laurent Pineau</p>
         <p>
-          <a href="/mentions-legales">Mentions légales</a> |{" "}
-          <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+          <Link to="/mentions-legales">Mentions légales</Link> |{" "}
+          <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
         </p>
       </div>
     </footer>

@@ -1,4 +1,3 @@
-import '../assets/styles/iframe.css';
 interface GoogleMapEmbedProps {
   address: string;
 }

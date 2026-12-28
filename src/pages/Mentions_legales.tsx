@@ -1,3 +1,12 @@
+import { pageMeta } from "../seo";
+
+export const meta = () =>
+  pageMeta({
+    path: "/mentions-legales",
+    title: "Mentions légales | Stab'Alp",
+    description: "Stab'Alp est un bureau d'études spécialisé en bâtiments d’élevage, fondé par Laurent Pineau.",
+  });
+
 export default function MentionsLegales() {
   return (
     <div className="mentions-container">

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 
 import Logo from "../assets/images/logo.png?logo";
 import Home from "../assets/images/Home.png";
@@ -12,11 +12,11 @@ import Drawing_Compass_white from "../assets/images/Drawing_Compass_white.png";
 import Farm_white from "../assets/images/Farm_white.png";
 import Letter_white from "../assets/images/Letter_white.png";
 import Project_Management_white from "../assets/images/Project_Management_white.png";
-import "../assets/styles/navBar.css";
 
 export default function NavBar() {
   const [menuState, setMenuState] = useState("menuNav");
-  const [page, setPage] = useState("home");
+  const { pathname } = useLocation();
+  const page = pathname.split("/")[1] || "home";
   const handleMenuClick = () => {
     if (menuState === "menuNav") {
       setMenuState("menuNav-show");
@@ -69,23 +69,23 @@ export default function NavBar() {
             }}
           >
             <Link to={`/prestations`} onClick={handleMenuClick}>
-              <a>Prestations</a>
+              Prestations
             </Link>
             <Link to={`/innovations`} onClick={handleMenuClick}>
-              <a>Innovations</a>
+              Innovations
             </Link>
             <Link to={`/realisations`} onClick={handleMenuClick}>
-              <a>Réalisation</a>
+              Réalisation
             </Link>
             <Link to={`/contact`} onClick={handleMenuClick}>
-              <a>Contact</a>
+              Contact
             </Link>
           </div>
         </nav>
       </header>
       <div className="desktop">
         {" "}
-        <Link to={`/`} onClick={() => setPage("home")}>
+        <Link to={`/`}>
           <div className="logo-wrapper">
             <img
               className="logo"
@@ -100,7 +100,7 @@ export default function NavBar() {
         </Link>
         <nav className="desktopNav">
           <div className={`desktopLink ${page === "home" ? "active" : ""}`}>
-            <Link to="/" onClick={() => setPage("home")}>
+            <Link to="/">
               {page === "home" ? (
                 <img src={Home_white} className="navLogo" alt="" />
               ) : (
@@ -112,7 +112,7 @@ export default function NavBar() {
           <div
             className={`desktopLink ${page === "prestations" ? "active" : ""}`}
           >
-            <Link to="/prestations" onClick={() => setPage("prestations")}>
+            <Link to="/prestations">
               {page === "prestations" ? (
                 <img src={Drawing_Compass_white} className="navLogo" alt="" />
               ) : (
@@ -124,7 +124,7 @@ export default function NavBar() {
           <div
             className={`desktopLink ${page === "innovations" ? "active" : ""}`}
           >
-            <Link to="/innovations" onClick={() => setPage("innovations")}>
+            <Link to="/innovations">
               {page === "innovations" ? (
                 <img
                   src={Project_Management_white}
@@ -140,7 +140,7 @@ export default function NavBar() {
           <div
             className={`desktopLink ${page === "realisations" ? "active" : ""}`}
           >
-            <Link to="/realisations" onClick={() => setPage("realisations")}>
+            <Link to="/realisations">
               {page === "realisations" ? (
                 <img src={Farm_white} className="navLogo" alt="" />
               ) : (
@@ -150,7 +150,7 @@ export default function NavBar() {
             </Link>
           </div>
           <div className={`desktopLink ${page === "contact" ? "active" : ""}`}>
-            <Link to="/contact" onClick={() => setPage("contact")}>
+            <Link to="/contact">
               {page === "contact" ? (
                 <img src={Letter_white} className="navLogo" alt="" />
               ) : (

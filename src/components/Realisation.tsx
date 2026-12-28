@@ -1,9 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import type { ResponsiveImage } from "../types/images";
-import "../assets/styles/prestations.css";
-import "../assets/styles/progress.css";
-import "../assets/styles/popUp.css";
-import "../assets/styles/realisation.css"
 
 type RealisationProps = {
   realisation: {

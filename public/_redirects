@@ -2,6 +2,3 @@
 https://www.stabalp.fr/*  https://stabalp.fr/:splat  301!
 https://stabalp.com/*  https://stabalp.fr/:splat  301!
 https://www.stabalp.com/*  https://stabalp.fr/:splat  301!
-
-# SPA routing pour React
-/*    /index.html   200
