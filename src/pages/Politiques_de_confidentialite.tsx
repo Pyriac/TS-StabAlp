@@ -55,10 +55,10 @@ export default function PolitiqueDeConfidentialite() {
         <p> Pour exercer ces droits, contactez : cyriacpineau@gmail.com</p>
 
         <h2>Cookies</h2>
-        <p>En dehors de la carte Google Maps décrite ci-dessous, ce site n'utilise pas de cookies à des fins de traçage ou de publicité. Des cookies techniques peuvent être utilisés pour le bon fonctionnement du site.</p>
+        <p>En dehors de la carte Google Maps, chargée à votre demande et décrite ci-dessous, ce site n'utilise pas de cookies à des fins de traçage ou de publicité. Des cookies techniques peuvent être utilisés pour le bon fonctionnement du site.</p>
         <h2>Services tiers</h2>
         <p>
-        La page Contact affiche une carte Google Maps. À son affichage, Google reçoit votre adresse IP et peut déposer ses propres cookies. Voir les règles de confidentialité de Google : https://policies.google.com/privacy
+        La page Contact propose une carte Google Maps, chargée uniquement si vous cliquez sur « Afficher la carte ». Google reçoit alors votre adresse IP et peut déposer ses propres cookies. Voir les règles de confidentialité de Google : https://policies.google.com/privacy
         </p>
         <p>
         Le site est hébergé par Netlify, qui traite les données techniques de connexion (adresse IP, navigateur) nécessaires à son fonctionnement.

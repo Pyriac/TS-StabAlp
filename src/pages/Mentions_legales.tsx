@@ -17,7 +17,7 @@ export default function MentionsLegales() {
             Le responsable de la publication est Laurent Pineau dans sa qualité de conseiller agricole indépendant.
         </p>
         <p>
-            Le représentant légal de Stab'Alp est Laurent Pineau, conseiller agricole indépendant, dont le siège social est situé à : Moulin de Badouillé - Lorcières, 15320
+            Le représentant légal de Stab'Alp est Laurent Pineau, conseiller agricole indépendant, dont le siège social est situé à : 3 Rue de la Ribeyre, 15320 Lorcières
         </p>
         <p>
             Laurent Pineau est entrepreur-salarié de la coopérative d'activité et d'emploi Cabestan, dont le siège social est situé 88 rue Anatole France, 38100 Grenoble, France.
