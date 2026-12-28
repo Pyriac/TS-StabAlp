@@ -16,6 +16,40 @@
   border: 0;
 }
 
+.map-consent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  text-align: center;
+  background-color: var(--grey);
+  border-radius: 8px;
+}
+
+.map-consent button {
+  padding: 10px 20px;
+  border-radius: 4px;
+  background-color: var(--black);
+  color: #fff;
+  font-family: var(--main-font);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-consent p {
+  max-width: 480px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.map-consent a {
+  text-decoration: underline;
+}
+
 /* Desktop spécifique */
 @media (min-width: 1024px) {
   .map-container {
