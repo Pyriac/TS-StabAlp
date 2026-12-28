@@ -64,7 +64,37 @@
     font-size: 1.2rem;
     line-height: 1.5;
     color: var(--text-color);
-    margin-bottom: 200px;
+}
+
+/* Le grand espace du bas laisse la place à la barre fixe */
+.voir-aussi {
+    margin: 32px 0 200px;
+}
+
+.voir-aussi h2 {
+    padding: 0;
+    color: var(--blue);
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+}
+
+.voir-aussi li {
+    list-style: none;
+}
+
+.voir-aussi a {
+    display: block;
+    padding: 10px 0;
+    color: var(--blue);
+    font-family: var(--main-font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.voir-aussi a:hover {
+    color: var(--black);
 }
 
 .menu-prestations {
@@ -186,8 +216,13 @@
       width: 50%;
     }
 
+    .voir-aussi {
+      padding: 0 20px;
+    }
+
     .presta-div-image {
       width: 50%;
+      align-self: flex-start; /* reste en face des flèches quand le texte est long */
       display: flex;
       flex-direction: column;
       align-items: center;

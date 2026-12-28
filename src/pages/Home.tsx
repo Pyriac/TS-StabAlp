@@ -30,7 +30,7 @@ export default function Home() {
           <h2>Conseil en bâtiment d'élevage depuis 1996</h2>
           <h3>Spécialiste en bâtiment agricole de montagne</h3>
           <p>
-            Stab' Alp est un bureau d'études spécialisé dans le conseil en
+            Stab'Alp est un bureau d'études spécialisé dans le conseil en
             bâtiment d'élevage. Je vous accompagne dans la conception de vos
             projets de construction, de rénovation ou de mise aux normes de vos
             bâtiments agricoles.
@@ -54,7 +54,7 @@ export default function Home() {
                 ruminants. Le principe est de vous proposer un accompagnement
                 adapté lors de l'élaboration de vos projets bâtiments. Notre
                 collaboration commence dès la réflexion initiale du projet. Je
-                vous fourni des documents techniques et administratifs pour sa
+                vous fournis des documents techniques et administratifs pour sa
                 réalisation.
               </p>
               <p>Pour trouver le nom, j'ai un peu fait tourner les méninges.</p>
@@ -84,7 +84,7 @@ export default function Home() {
 
           <div className="button button-header-home rectangle marged-top button-centered">
             <Link to="/contact" className="contact-link">
-              Contactez - moi
+              Contactez-moi
             </Link>
           </div>
         </article>
@@ -92,7 +92,7 @@ export default function Home() {
           <h2 className="subTitle">Mon Parcours de Conseiller agricole</h2>
           <p>
             J'ai commencé ma carrière de conseiller en bâtiments d'élevage en
-            1996 à la Chambre d'Agriculture de Loire Atlantique. J'y suis resté
+            1996 à la Chambre d'Agriculture de Loire-Atlantique. J'y suis resté
             2 ans et demi avant de venir en Savoie où j'ai officié jusqu'en
             2013. <br />
             C'est à ce moment là que j'ai choisi de m'installer comme
@@ -108,7 +108,7 @@ export default function Home() {
             viticulture).
           </p>
           <p>
-            Je suis intervenu aussi bien en plaine (d'abord en Loire Atlantique
+            Je suis intervenu aussi bien en plaine (d'abord en Loire-Atlantique
             puis dans les basses vallées savoyardes) qu'en haute montagne (1700
             m), ce qui m'a permis de me confronter à plusieurs modèles agricoles
             et des contraintes très diverses.
@@ -120,7 +120,7 @@ export default function Home() {
           </div>
         </article>
         <article>
-          <h2 className="subTitle">Stab' Alp et Cabestan</h2>
+          <h2 className="subTitle">Stab'Alp et Cabestan</h2>
           <p>
             Stab'Alp, c'est juste un nom commercial. En fait je suis associé
             d'une CAE (Coopérative d'Activité et d'Emploi) nommée Cabestan.
@@ -132,7 +132,7 @@ export default function Home() {
           <p>
             Cabestan gère la partie administrative de mon activité et mon
             assurance en tant que concepteur. Elle propose aussi un suivi
-            technique et adminsitratif de mon activité grâce à l'appui de sa
+            technique et administratif de mon activité grâce à l'appui de sa
             déléguée territoriale et des rencontres avec les autres salariés ou
             associés. Avec des valeurs partagées...
           </p>

@@ -39,7 +39,7 @@ const realisations: Realisation[] = [
       name: "Stabul Av.Pays 73",
       image: [Verthemex1, Verthemex2, Verthemex3, Verthemex4, Verthemex5, Verthemex6],
       imageAlt:
-        ["Extérieur bâtiment d'élevage à charpente et bardage bois, stabulation vaches laitières dans l'Avant pays savoyard (73) par Laurent Pineau, conseiller en bâtiments d'élevage Stab'Alp",
+        ["Extérieur bâtiment d'élevage à charpente et bardage bois, stabulation vaches laitières dans l'Avant-pays savoyard (73) par Laurent Pineau, conseiller en bâtiments d'élevage Stab'Alp",
          "stabulation libre structure bois traditionnelle, logettes caillebotis pour vaches laitières. Les logettes sont équipées de matelas. Un plancher est constitué sur la salle de traite",
          "stabulation libre en logettes caillebotis avec barrière relevable pour utilisation du couloir entre logettes comme aire d'attente", 
          "bâtiment lumineux et bien ventilé avec son bardage bois ajouré. Couverture fibrociment avec translucide",
@@ -47,7 +47,7 @@ const realisations: Realisation[] = [
          "salle de traite de plain pied avec pont basculant pour la sortie des vaches"
 ],
         localisation : "commune de Verthemex",
-        subTitle : "Stabulation vaches laitières dans l'Avant pays savoyard (73)",
+        subTitle : "Stabulation vaches laitières dans l'Avant-pays savoyard (73)",
       description:
         "Stabulation libre en logettes caillebotis pour 49 vaches laitières. Bâtiment bois, pas de grange, salle de traite épi de plain pied avec pont basculant.",
     },
@@ -89,13 +89,13 @@ const realisations: Realisation[] = [
         name: "Stabul Aravis",
         image: [Thones1, Thones2, Thones3, Thones4],
         imageAlt:
-          ["Façade de bâtiment agricole en bois à Thones (74), ornée de cloches d'alpage et de plaques de concours agricoles",
+          ["Façade de bâtiment agricole en bois à Thônes (74), ornée de cloches d'alpage et de plaques de concours agricoles",
            "stabulation libre avec charpente lamellé collé, vue du couloir d'alimentation ainsi que de la stalle d'alimentation équipée de bas flancs. La griffe à foin opère un virage pour entrer dans la stabulation et distribue le foin sur toute la longueur du couloir d'alimentation. Un lanterneau éclairant assure la luminosité naturelle et la sortie d'air",
            "Bâtiment agricole avec griffe à fourrage et pailleuse suspendue par Laurent Pineau, conseiller agricole Stab'Alp", 
            "stabulation libre en logettes paillées, un monorail est accroché à la charpente pour circulation de la pailleuse suspendue. Pour la ventilation, les façades sont équipées de fenêtres à lamelles translucides orientables."
   ],
           localisation : "commune de Thônes",
-          subTitle : "Stabulation vaches laitières en Haute Savoie (74)",
+          subTitle : "Stabulation vaches laitières en Haute-Savoie (74)",
         description:
           "Stabulation 65 vaches laitières en logettes paillées. Grange en L avec griffe à fourrage circulant sur le couloir d'alimentation. Pailleuse suspendue",
       },
@@ -104,7 +104,7 @@ const realisations: Realisation[] = [
         name: "Stabul Albanais (74)",
         image: [Mures1, Mures2, Mures3, Mures4, Mures5],
         imageAlt:
-          ["Extérieur bâtiment agricole bois et panneaux sandwichs pour la laiterie en Haute Savoie",
+          ["Extérieur bâtiment agricole bois et panneaux sandwichs pour la laiterie en Haute-Savoie",
            "stabulation libre en logettes lisier pour vaches laitières avec filet brise vent enroulable en façade",
            "stabulation libre en logettes caillebotis, structure bois lamellé collé et lanterneau translucide par Laurent Pineau, conseiller agricole Stab'Alp", 
            "Box d'isolement paillé avec barrières de tri et d'intervention, plancher au-dessus du box par Laurent Pineau, conseiller bâtiment d'élevage Stab'Alp",
@@ -122,25 +122,25 @@ const realisations: Realisation[] = [
         imageAlt:
           ["Extérieur bâtiment agricole bois en Tarentaise (73)",
            "Vue extérieure d'une grange au sol et nurserie en appentis en zone de montagne (73)",
-           "Etable entravée sur grille à lisier de 80 places avec tapis caoutchouc, rail de support des griffes de traite, couverture bac acier isolé et ventilation par fenêtres translucides à ouverture réglable par Laurent Pineau, conseiller bâtiments d'élevage Stab'Alp"
+           "Étable entravée sur grille à lisier de 80 places avec tapis caoutchouc, rail de support des griffes de traite, couverture bac acier isolé et ventilation par fenêtres translucides à ouverture réglable par Laurent Pineau, conseiller bâtiments d'élevage Stab'Alp"
   ],
-          localisation : "commune de Bourg St Maurice",
-          subTitle : "Etable entravée en Tarentaise (73)",
+          localisation : "commune de Bourg-Saint-Maurice",
+          subTitle : "Étable entravée en Tarentaise (73)",
         description:
-          "Etable entravée lisier 80 places, fosse sous l'étable. Traite au lactoduc avec rail pour porter les griffes. Grange en bout",
+          "Étable entravée lisier 80 places, fosse sous l'étable. Traite au lactoduc avec rail pour porter les griffes. Grange en bout",
       },
       {
         slug: "chevrerie-la-riviere-enverse",
         name: "Chèvrerie Vallée Verte (74)",
         image: [LaRiviereEnverse1, LaRiviereEnverse2, LaRiviereEnverse3, LaRiviereEnverse4],
         imageAlt:
-          ["Chèvrerie avec magasin de vente à la ferme en Haute Savoie",
+          ["Chèvrerie avec magasin de vente à la ferme en Haute-Savoie",
            "Chèvrerie en structure et bardage bois, portes PVC pour la fromagerie, couverture bac acier isolé et translucide en façade pour l'éclairement naturel",
            "portes coulissantes bois et bardage bois et translucides pour la sortie des chèvres et le curage des litières", 
            "chèvrerie avec bardage bois et translucide en façade, lanterneau translucide en toiture par Laurent Pineau, conseiller bâtiments d'élevage Stab'Alp"
   ],
-          localisation : "commune de la Rivière Enverse",
-          subTitle : "Chèvrerie en Haute Savoie (74)",
+          localisation : "commune de La Rivière-Enverse",
+          subTitle : "Chèvrerie en Haute-Savoie (74)",
         description:
           "100 chèvres sur aire paillée avec atelier de transformation fromagère",
       },

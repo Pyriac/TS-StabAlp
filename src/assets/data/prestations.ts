@@ -15,6 +15,11 @@ import chiffrage2 from "../images/chiffrage2.webp?photo";
 const prestations: Prestation[] = [
   {
     slug: "plans-et-esquisses",
+    realisations: [
+      "stabulation-verthemex-avant-pays-savoyard",
+      "stabulation-hauteluce-beaufortain",
+      "chevrerie-la-riviere-enverse",
+    ],
     name: "Plans et esquisses",
     image: [plan1, plan2, plan3, plan4, esquisse1, esquisse2, esquisse3],
     imageAlt:
@@ -30,6 +35,11 @@ const prestations: Prestation[] = [
   },
   {
     slug: "chiffrage-estimatif",
+    realisations: [
+      "stabulation-verthemex-avant-pays-savoyard",
+      "stabulation-les-chapelles-tarentaise",
+      "stabulation-thones-aravis",
+    ],
     name: "Chiffrage estimatif",
     image: [chiffrage1, chiffrage2],
     imageAlt: 
@@ -41,6 +51,11 @@ const prestations: Prestation[] = [
   },
   {
     slug: "permis-de-construire",
+    realisations: [
+      "stabulation-les-chapelles-tarentaise",
+      "stabulation-mures-albanais",
+      "chevrerie-la-riviere-enverse",
+    ],
     name: "Permis de construire",
     image: [permisImage],
     imageAlt: ["Première page du permis de construire officiel de l'état français"],
@@ -49,6 +64,11 @@ const prestations: Prestation[] = [
   },
   {
     slug: "dexel",
+    realisations: [
+      "stabulation-hauteluce-beaufortain",
+      "stabulation-mures-albanais",
+      "etable-entravee-bourg-saint-maurice-tarentaise",
+    ],
     name: "DEXEL",
     image: [dexelImage],
     imageAlt: ["Tas de lisier entouré d'un muret en béton"],
@@ -57,6 +77,11 @@ const prestations: Prestation[] = [
   },
   {
     slug: "installations-classees",
+    realisations: [
+      "stabulation-les-chapelles-tarentaise",
+      "stabulation-thones-aravis",
+      "stabulation-mures-albanais",
+    ],
     name: "Installations classées",
     image: [installationClassee1],
     imageAlt: ["Plan d'une installation classée pour la protection de l'environnement"],
@@ -64,6 +89,11 @@ const prestations: Prestation[] = [
   },
   {
     slug: "diagnostic-de-site",
+    realisations: [
+      "stabulation-hauteluce-beaufortain",
+      "stabulation-thones-aravis",
+      "etable-entravee-bourg-saint-maurice-tarentaise",
+    ],
     name: "Diagnostic de site",
     image: [defaultImage],
     imageAlt: ["Logo de Stab'Alp"],

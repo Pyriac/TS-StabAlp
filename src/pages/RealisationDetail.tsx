@@ -1,4 +1,5 @@
 import { type MetaArgs, useLocation } from "react-router";
+import prestations from "../assets/data/prestations";
 import realisations from "../assets/data/realisations";
 import DetailPage from "../components/DetailPage";
 import { SITE_URL, breadcrumb, businessRef, excerpt, findByPath, pageMeta } from "../seo";
@@ -29,8 +30,14 @@ export const meta = ({ location }: MetaArgs) => {
 
 export default function RealisationDetail() {
   const realisation = findByPath(realisations, useLocation().pathname);
+  const related = {
+    title: "Des prestations pour votre projet",
+    links: prestations
+      .filter((prestation) => prestation.realisations.includes(realisation.slug))
+      .map(({ slug, name }) => ({ name, path: `/prestations/${slug}` })),
+  };
   return (
-    <DetailPage parent={parent} items={realisations} current={realisation}>
+    <DetailPage parent={parent} items={realisations} current={realisation} related={related}>
       <h1 className="presta-titre subTitle">{realisation.subTitle}</h1>
       <p>{realisation.localisation}</p>
       <p className="presta-desc">{realisation.description}</p>
