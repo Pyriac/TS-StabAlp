@@ -9,7 +9,7 @@ export const meta = () =>
 
 export default function PolitiqueDeConfidentialite() {
   return (
-    <div className="politique-container">
+    <div className="bloc texte">
         <h1>Politique de confidentialité</h1>
         <h2>Collecte des données</h2>
         <p>
@@ -55,10 +55,10 @@ export default function PolitiqueDeConfidentialite() {
         <p> Pour exercer ces droits, contactez : cyriacpineau@gmail.com</p>
 
         <h2>Cookies</h2>
-        <p>En dehors de la carte Google Maps, chargée à votre demande et décrite ci-dessous, ce site n'utilise pas de cookies à des fins de traçage ou de publicité. Des cookies techniques peuvent être utilisés pour le bon fonctionnement du site.</p>
+        <p>Ce site n'utilise pas de cookies à des fins de traçage ou de publicité. Des cookies techniques peuvent être utilisés pour le bon fonctionnement du site.</p>
         <h2>Services tiers</h2>
         <p>
-        La page Contact propose une carte Google Maps, chargée uniquement si vous cliquez sur « Afficher la carte ». Google reçoit alors votre adresse IP et peut déposer ses propres cookies. Voir les règles de confidentialité de Google : https://policies.google.com/privacy
+        La page Contact propose un lien vers Google Maps. Aucune donnée n'est envoyée à Google tant que vous ne l'ouvrez pas. Voir les règles de confidentialité de Google : https://policies.google.com/privacy
         </p>
         <p>
         Le site est hébergé par Netlify, qui traite les données techniques de connexion (adresse IP, navigateur) nécessaires à son fonctionnement.
@@ -69,4 +69,4 @@ export default function PolitiqueDeConfidentialite() {
         </p>
     </div>
   );
-}
+}

@@ -1,5 +1,6 @@
 import prestations from "../assets/data/prestations";
 import CardGrid from "../components/CardGrid";
+import ProjectCta from "../components/ProjectCta";
 import { SITE_URL, breadcrumb, businessRef, pageMeta } from "../seo";
 
 const path = "/prestations";
@@ -7,8 +8,9 @@ const path = "/prestations";
 export const meta = () =>
   pageMeta({
     path,
-    title: "Prestations bâtiment d’élevage – Stab'Alp | Laurent Pineau",
-    description: "Découvrez les services proposés par Laurent Pineau : conception, rénovation et mise aux normes de bâtiments agricoles.",
+    title: "Plans, permis, DEXEL pour bâtiment d'élevage | Stab'Alp",
+    description:
+      "De l'esquisse au permis de construire : plans, chiffrage, DEXEL, installations classées et diagnostic de site pour votre stabulation ou bâtiment agricole.",
     jsonLd: [
       breadcrumb({ name: "Prestations", path }),
       {
@@ -25,16 +27,20 @@ export const meta = () =>
 
 export default function Prestations() {
   return (
-    <div className="main-prestations">
-      <h1 className="firstTitle">Mes prestations</h1>
-      <CardGrid
-        cards={prestations.map(({ slug, name, image, imageAlt }) => ({
-          to: `${path}/${slug}`,
-          title: name,
-          image: image[0],
-          alt: imageAlt[0],
-        }))}
-      />
-    </div>
+    <>
+      <section className="bloc">
+        <h1>Prestations pour votre bâtiment d'élevage</h1>
+        <CardGrid
+          cards={prestations.map(({ slug, name, resume, photos }) => ({
+            to: `${path}/${slug}`,
+            title: name,
+            text: resume,
+            image: photos[0].image,
+            isDocument: slug !== "dexel",
+          }))}
+        />
+      </section>
+      <ProjectCta title="Par où commencer ?" />
+    </>
   );
 }

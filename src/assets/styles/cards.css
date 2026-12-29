@@ -1,63 +1,138 @@
-.card-grid {
-    display: grid;
-    gap: 40px 30px;
-    width: 90%;
-    max-width: 1200px;
-    margin: 40px 0 80px;
+/* Cartes de réalisation et de prestation : en grille ou à balayer */
+.carte-lien {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.12s;
 }
 
-.card {
-    display: block;
+.carte-lien:active {
+  transform: scale(0.97);
 }
 
-.card img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 20px;
-    border: 1px solid var(--grey);
+.carte-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
 }
 
-.card .card-page {
-    object-position: top;
+.carte-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s;
 }
 
-.card .card-logo {
-    object-fit: contain;
-    padding: 20px;
+.document .carte-photo {
+  background: #fff;
+  border: 1px solid var(--bord);
 }
 
-.card h2 {
-    padding: 16px 0 0;
-    color: var(--blue);
-    font-family: var(--title-font);
-    font-size: 1.3rem;
-    line-height: 1.3;
+.document .carte-photo img {
+  object-fit: contain;
+  padding: 10px;
 }
 
-.card h2::first-letter {
-    text-transform: uppercase;
+.bloc .carte-lien :is(h2, h3) {
+  margin: 10px 0 0;
+  color: var(--nuit);
+  font: 700 18px/1.3 var(--main-font);
 }
 
-.card p {
-    padding-top: 6px;
-    font-family: var(--main-font);
-    font-weight: 500;
-    color: var(--black);
+.carte-lien p {
+  color: var(--gris);
+  font-size: 16px;
 }
 
-.card:hover h2 {
-    color: var(--black);
+.grille {
+  display: grid;
+  gap: 28px 24px;
+}
+
+.rail {
+  display: flex;
+  gap: 12px;
+  margin-inline: calc(-1 * var(--marge));
+  padding-inline: var(--marge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--marge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail li {
+  flex: 0 0 min(82%, 420px);
+  scroll-snap-align: start;
+}
+
+.rail-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.points {
+  display: flex;
+  gap: 7px;
+}
+
+.points i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #b9d6df;
+  transition: width 0.25s, background 0.25s;
+}
+
+.points .ici {
+  width: 24px;
+  background: var(--profond);
+}
+
+@media (hover: hover) {
+  .carte-lien:hover :is(h2, h3) {
+    color: var(--profond);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .carte-lien:hover img {
+    transform: scale(1.03);
+  }
 }
 
 @media (min-width: 640px) {
-    .card-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 980px) {
-    .card-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .grille {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .points {
+    display: none;
+  }
+
+  .rail-pied {
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
 }

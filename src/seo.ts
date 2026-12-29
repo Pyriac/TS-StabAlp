@@ -1,10 +1,18 @@
 import type { MetaDescriptor } from "react-router";
+import { departementsPrincipaux, departementsSecondaires } from "./assets/data/zones";
+import { EMAIL } from "./coordonnees";
 
 export const SITE_URL = "https://stabalp.fr";
 const BUSINESS_ID = `${SITE_URL}/#entreprise`;
 
 /** Référence schema.org vers la fiche de l'entreprise */
 export const businessRef = { "@id": BUSINESS_ID };
+
+/** Départements d'intervention, au format schema.org */
+export const areaServed = [...departementsPrincipaux, ...departementsSecondaires].map(([, name]) => ({
+  "@type": "AdministrativeArea",
+  name,
+}));
 
 const business = {
   "@context": "https://schema.org",
@@ -16,7 +24,7 @@ const business = {
   image: `${SITE_URL}/logo.png`,
   url: SITE_URL,
   telephone: "+33 6 86 53 42 05",
-  email: "laurent.pineau73@gmail.com",
+  email: EMAIL,
   address: {
     "@type": "PostalAddress",
     streetAddress: "3 Rue de la Ribeyre",
@@ -30,9 +38,9 @@ const business = {
     latitude: 44.957875622044206,
     longitude: 3.2709880707845542,
   },
-  areaServed: { "@type": "AdministrativeArea", name: "Auvergne-Rhône-Alpes" },
+  areaServed,
   founder: { "@type": "Person", name: "Laurent Pineau" },
-  foundingDate: "1996",
+  foundingDate: "2013",
 };
 
 type PageSeo = {
@@ -77,13 +85,6 @@ export function breadcrumb(...pages: { name: string; path: string }[]) {
       item: `${SITE_URL}${path}`,
     })),
   };
-}
-
-/** Coupe un texte au dernier mot entier, pour la balise description. */
-export function excerpt(text: string, max = 155) {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  return `${clean.slice(0, clean.lastIndexOf(" ", max - 1)).replace(/[\s,;:.(]+$/, "")}…`;
 }
 
 /** Retrouve l'élément affiché à partir de l'adresse /rubrique/slug */

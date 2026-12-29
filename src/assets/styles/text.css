@@ -1,0 +1,40 @@
+/* Pages de texte : innovations, mentions légales, confidentialité, page 404 */
+.texte > * {
+  max-width: 44em;
+}
+
+.texte h2 {
+  margin: 32px 0 10px;
+  font-size: 22px;
+}
+
+.texte p + p {
+  margin-top: 14px;
+}
+
+.texte p {
+  overflow-wrap: break-word;
+}
+
+.introuvable {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.introuvable img {
+  width: min(100%, 320px);
+  border-radius: 50%;
+}
+
+.introuvable h1 {
+  margin: 0;
+}
+
+@media (min-width: 980px) {
+  .texte h2 {
+    margin-top: 40px;
+    font-size: 28px;
+  }
+}

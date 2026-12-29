@@ -1,244 +1,313 @@
-.homeContainer {
-  margin-top: 64px; /* Adjust for the height of the header */
-  width: 100%;
-  height: 100%;
-  display: grid; /* image et contenu superposés dans la même cellule */
+/* ---------- Haut de l'accueil ---------- */
+.hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--nuit);
+  color: #fff;
 }
 
-.homeContainer > * {
-  grid-area: 1 / 1;
-}
-
-.homeImage {
+.hero .fond {
+  position: absolute;
+  inset: 0 0 auto;
   width: 100%;
-  height: 100%;
+  height: 340px;
   object-fit: cover;
-  contain: size; /* la hauteur est donnée par le contenu, pas par l'image */
+  object-position: 62% 50%;
 }
 
-.homeContainer h2 {
-    font-family: Kadwa, serif;
-    font-size: 1.7rem;
-    font-weight: 700;
-    color: var(--black);
-    text-align: center;
-    margin: 0 1rem;
-    margin-top: 1rem;
-}
-.homeContainer h2::after {
-    content: "";
-    display: block;
-    width: 50px;
-    height: 2px;
-    background-color: var(--black);
-    margin: 30px auto;
-
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1d202700 170px, var(--nuit) 340px);
 }
 
-.homeContainer h3 {
-    font-family: var(--main-font);
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--black);
-    text-align: center;
-    margin: 0 0.5rem;
+.hero-texte {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 170px 20px 20px; /* laisse toujours voir le bâtiment */
 }
 
-.homeContainer p {
-    font-family: Jura, sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    color: #fff;
-    text-align: center;
-    padding: 0 0.5rem;
-    margin-top: 2rem;
-    background: rgba(0, 0, 0, 0.2);
-    margin-bottom: 10rem;
+.visage {
+  width: 104px;
+  height: 104px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.homeContainer a {
-    font-family: Jura, sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    display: block;
-    margin: auto;
+.hero h1 {
+  color: #fff;
+  font-size: 44px;
 }
 
-
-.blackFilter{
-    height: 100svh;
-    background: rgba(0, 0, 0, 0.2);
+.hero .par {
+  display: block;
+  font-size: 0.62em;
+  line-height: 1.25;
 }
 
-article {
-    margin-top: 50px;
+.hero .metier {
+  display: block;
+  margin-top: 8px;
+  font: 700 19px/1.35 var(--main-font);
 }
 
-article, h1, h2 {
-    padding: 20px 0;
+.hero .btn {
+  margin-top: 10px;
 }
 
-article p {
-    font-family: jura, sans-serif;
-    font-weight: 500;
-    color: var(--black);
-    padding: 8px 0;
+.hero :focus-visible {
+  outline-color: #fff;
 }
 
-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 80%;
+/* ---------- Étapes ---------- */
+#etapes .btn {
+  margin-top: 18px;
 }
 
-.portrait {
-    margin-top: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
+.etapes-ligne {
+  display: none;
 }
 
-.portrait img {
-    width: 150px;
-    height: auto;
-    border-radius: 50%;
-    margin-right: 20px;
+.etapes-mobile details {
+  position: relative;
+  padding-left: 44px;
 }
 
-
-
-.contact-link {
-    color: var(--black);
-    font-weight: 600;
-    text-decoration: none;
-    margin: 0 auto;
+.etapes-mobile details::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  box-sizing: content-box;
+  border: 3px solid var(--profond);
+  border-radius: 50%;
+  background: var(--pale);
+  transition: background 0.25s;
 }
 
-.cabestan {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-    margin-bottom: 100px;
+.etapes-mobile details[open]::before {
+  background: var(--profond);
 }
 
-.cabestan img {
-    width: 200px;
-    height: auto;
-    margin-bottom: 10px;
+.etapes-mobile details:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: -20px;
+  left: 19px;
+  width: 2px;
+  background: var(--trait);
 }
 
-.linkCabestan {
-    color: var(--black);
-    font-weight: 600;
-    text-decoration: none;
-    margin-top: 20px;
-}
-.linkCabestan::after {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 3px;
-    background-color: var(--blue);
+.etapes-mobile p,
+.plis p {
+  padding-bottom: 14px;
 }
 
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  box-sizing: content-box;
+  margin-right: 5px;
+  border: solid var(--profond);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.25s;
+}
+
+details[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+/* ---------- Parcours ---------- */
+.frise {
+  margin-bottom: 16px;
+}
+
+.frise li {
+  padding: 0 0 18px 20px;
+  border-left: 2px solid var(--trait);
+}
+
+.frise li:last-child {
+  padding-bottom: 0;
+}
+
+.frise b {
+  display: block;
+  padding-bottom: 6px;
+  color: var(--profond);
+  font: 700 20px/1 var(--title-font);
+}
+
+/* ---------- Nom et Cabestan ---------- */
+.plis {
+  padding-top: 0;
+}
+
+.plis details {
+  border-bottom: 1px solid var(--bord);
+}
+
+.plis summary h2 {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.plis a {
+  color: var(--profond);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
 
 @media (min-width: 980px) {
-    .homeContainer {
-      margin-top: 0;
-      height: calc(100vh - 112px); /* Full height */
-      grid-template-rows: 100%;
-    }
-    .homeContainer h2 {
-      font-size: 2.5rem;
-      color: #fff;
-    }
-    .homeContainer h2::after{
-        background-color: #fff;
-    }
-    .homeContainer h3 {
-      font-size: 2rem;
-      color: #fff;
-    }
-
-    .homeContainer p {
-        max-width: 800px;
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-    }
-    .blackFilter{
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        padding: 80px 80px;
-    }
-    section {
-        width: 60%;
-        padding-top: 50px;
-    }
-    article, h1, h2 {
-        padding: 40px 0;
-    }
-    .presentation {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .presentation p {
-        padding: 8px 0;
-    }
-    .presentation div {
-        max-width: 50%;
-        margin: 0 20px;
-    }
-    .portrait {
-        flex-direction: column;
-        align-items: center;
-    }
-       
-    .portrait img {
-        width: 250px;
-        margin: 0 20px;
-    }
-
-    .portrait p {
-        font-size: 1.2rem;
-        margin-top: 20px;
-    }
-
-    article p {
-        font-size: 1.2rem;
-        padding: 8px 20px;
-    }
-
-    .cabestan {
-        margin-top: 40px;
-        margin-bottom: 80px;
-    }
-    
-    .cabestan img {
-        width: 400px;
-    }
-    
-    .linkCabestan {
-        font-size: 1.3rem;
-    }
-
-    .linkCabestan:hover {
-        color: var(--blue);
-    }
-    .linkCabestan:hover::after {
-        background-color: var(--black);
-    }
-    
+  .hero {
+    min-height: clamp(600px, 72vh, 760px);
+    align-items: center;
   }
+
+  .hero .fond {
+    height: 100%;
+    object-position: 50% 62%;
+  }
+
+  .hero::after {
+    background: linear-gradient(90deg, #1d2027f2, #1d2027cc 36%, #1d202700 74%);
+  }
+
+  .hero-texte {
+    width: calc(var(--marge) + 520px);
+    gap: 12px;
+    padding: 32px 0 32px var(--marge);
+  }
+
+  .visage {
+    width: 136px;
+    height: 136px;
+  }
+
+  .hero h1 {
+    font-size: 70px;
+  }
+
+  .hero .metier {
+    font-size: 24px;
+  }
+
+  .hero .btn {
+    justify-self: start;
+    padding-inline: 30px;
+  }
+
+  .etapes-mobile {
+    display: none;
+  }
+
+  .etapes-ligne {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 8px;
+  }
+
+  .etapes-ligne li {
+    position: relative;
+    padding: 38px 22px 0 0;
+  }
+
+  .etapes-ligne li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--profond);
+  }
+
+  .etapes-ligne li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: -10px;
+    left: 10px;
+    height: 2px;
+    background: var(--trait);
+  }
+
+  .etapes-ligne h3 {
+    margin-bottom: 6px;
+    color: var(--nuit);
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .etapes-ligne p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  #etapes .btn {
+    margin-top: 36px;
+  }
+
+  .parcours {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 80px;
+    padding-bottom: 44px;
+  }
+
+  .parcours .frise {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+  }
+
+  .frise li {
+    padding-left: 28px;
+  }
+
+  .frise b {
+    font-size: 24px;
+  }
+
+  .plis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 0 80px;
+  }
+}

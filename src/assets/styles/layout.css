@@ -1,0 +1,418 @@
+/* Bandeau, menu, boutons, sections, pied de page et barre du bas */
+
+/* ---------- Bandeau ---------- */
+.barre-haut {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--barre);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 0 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--bord);
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--profond);
+  font: 700 21px/1.05 var(--title-font);
+  text-decoration: none;
+}
+
+.marque img {
+  width: 92px;
+}
+
+.marque small {
+  display: block;
+  color: var(--gris);
+  font: 600 14px/1.2 var(--main-font);
+}
+
+.marque small i,
+.numero {
+  display: none;
+}
+
+.burger {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.burger i {
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--profond);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.burger[aria-expanded="true"] i:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.burger[aria-expanded="true"] i:nth-child(2) {
+  opacity: 0;
+}
+.burger[aria-expanded="true"] i:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a[aria-current] {
+  background: var(--pale);
+  color: var(--profond);
+}
+
+@media (max-width: 979px) {
+  /* Le menu s'ouvre par clip-path : il reste ainsi derrière le bandeau, sans le recouvrir */
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 2px;
+    padding: 6px 14px 14px;
+    background: #fff;
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+    transition: clip-path 0.28s ease, visibility 0.28s;
+  }
+
+  .menu.ouvert {
+    clip-path: inset(0);
+    visibility: visible;
+  }
+
+  .voile {
+    position: fixed;
+    inset: 0;
+    z-index: 18;
+    background: var(--nuit);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s, visibility 0.28s;
+  }
+
+  .voile.ouvert {
+    opacity: 0.55;
+    visibility: visible;
+  }
+}
+
+/* ---------- Boutons et liens ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 20px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.12s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.plein {
+  background: var(--profond);
+  color: #fff;
+}
+
+.cadre {
+  background: #fff;
+  border: 2px solid var(--profond);
+  color: var(--profond);
+}
+
+.clair {
+  background: #fff;
+  color: var(--nuit);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--profond);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Sections ---------- */
+.bloc {
+  padding: 34px var(--marge);
+}
+
+.bloc h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.bloc h2 {
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+.teinte {
+  background: var(--pale);
+}
+
+.appel .btn {
+  margin-top: 18px;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 28px 20px 104px; /* place pour la barre du bas */
+  background: var(--encre);
+  color: #fff;
+}
+
+.pied :focus-visible {
+  outline-color: #fff;
+}
+
+.pied img {
+  width: 110px;
+}
+
+.pied p {
+  padding-bottom: 6px;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.pied a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pied-contact {
+  display: grid;
+  justify-items: center;
+}
+
+.pied-contact a {
+  text-decoration: none;
+}
+
+.pied-liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pied-liens a {
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Barre du bas (téléphone) ---------- */
+.actions {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+  padding: 10px 14px 12px;
+  background: #fff;
+  box-shadow: 0 -4px 18px #1d202726;
+}
+
+.actions .btn {
+  min-height: 50px;
+  padding-inline: 8px;
+}
+
+@media (hover: hover) {
+  .menu a:hover,
+  .cadre:hover,
+  .clair:hover {
+    background: var(--pale);
+  }
+
+  .plein:hover,
+  .numero:hover {
+    background: #0b5165;
+  }
+}
+
+@media (min-width: 980px) {
+  .barre-haut {
+    gap: 8px;
+    padding: 0 20px;
+  }
+
+  .marque {
+    margin-right: auto;
+    font-size: 24px;
+    white-space: nowrap;
+  }
+
+  .burger,
+  .actions,
+  .voile {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    gap: 4px;
+  }
+
+  .menu a {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+
+  .numero {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: var(--profond);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .bloc {
+    padding-block: 64px;
+  }
+
+  .bloc h1 {
+    font-size: 42px;
+    margin-bottom: 32px;
+  }
+
+  .bloc h2 {
+    font-size: 36px;
+    margin-bottom: 24px;
+  }
+
+  .bloc > .btn {
+    display: inline-flex;
+    padding-inline: 30px;
+  }
+
+  .appel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 40px;
+    padding-block: 44px;
+  }
+
+  .appel h2 {
+    margin: 0;
+  }
+
+  .appel .btn {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+  }
+
+  .pied {
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 36px;
+    padding: 36px var(--marge);
+  }
+
+  .pied p {
+    padding: 0;
+    text-align: left;
+  }
+
+  .pied-contact,
+  .pied-liens {
+    display: grid;
+    justify-items: start;
+  }
+}
+
+/* Le bandeau complet demande plus de place */
+@media (min-width: 1240px) {
+  .barre-haut {
+    padding: 0 40px;
+  }
+
+  .marque {
+    gap: 16px;
+    font-size: 26px;
+  }
+
+  .marque img {
+    width: 112px;
+  }
+
+  .marque small i {
+    display: inline;
+    font-style: normal;
+  }
+
+  .menu a {
+    padding: 0 11px;
+    font-size: 17px;
+  }
+
+  .numero {
+    margin-left: 12px;
+    padding: 0 20px;
+  }
+}
+
+/* Les sections montent légèrement à leur arrivée (ignoré par les anciens navigateurs).
+   Pas de fondu : une section à demi visible au chargement resterait délavée. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bloc:not(.zones) {
+      animation: entree both ease-out;
+      animation-timeline: view();
+      animation-range: entry 0% entry 160px;
+    }
+  }
+
+  @keyframes entree {
+    from {
+      transform: translateY(22px);
+    }
+  }
+}

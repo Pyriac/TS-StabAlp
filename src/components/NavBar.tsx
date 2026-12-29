@@ -1,171 +1,73 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router";
-
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router";
 import Logo from "../assets/images/logo.png?logo";
-import Home from "../assets/images/Home.png";
-import Drawing_Compass from "../assets/images/Drawing_Compass.png";
-import Farm from "../assets/images/Farm.png";
-import Letter from "../assets/images/Letter.png";
-import Project_Management from "../assets/images/Project_Management.png";
-import Home_white from "../assets/images/Home_white.png";
-import Drawing_Compass_white from "../assets/images/Drawing_Compass_white.png";
-import Farm_white from "../assets/images/Farm_white.png";
-import Letter_white from "../assets/images/Letter_white.png";
-import Project_Management_white from "../assets/images/Project_Management_white.png";
+import { TELEPHONE, TELEPHONE_LIEN } from "../coordonnees";
 
+const pages = [
+  { to: "/", name: "Accueil" },
+  { to: "/prestations", name: "Prestations" },
+  { to: "/realisations", name: "Réalisations" },
+  { to: "/innovations", name: "Innovations" },
+  { to: "/contact", name: "Contact" },
+];
+
+/** Bandeau du haut : menu déroulant sur téléphone, menu en ligne et numéro sur ordinateur. */
 export default function NavBar() {
-  const [menuState, setMenuState] = useState("menuNav");
-  const { pathname } = useLocation();
-  const page = pathname.split("/")[1] || "home";
-  const handleMenuClick = () => {
-    if (menuState === "menuNav") {
-      setMenuState("menuNav-show");
-    } else {
-      setMenuState("menuNav");
-    }
-  };
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
 
-  const handleLogoClick = () => {
-    if (menuState === "menuNav-show") {
-      setMenuState("menuNav");
-    }
-  };
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   return (
     <>
-      <header className="mobile">
-        {" "}
-        <Link className="logoLink" to={`/`} onClick={handleLogoClick}>
+      <header className="barre-haut">
+        <Link to="/" className="marque" onClick={close} aria-label="Stab'Alp, Laurent Pineau : accueil">
           <img
-            className="logo"
-            sizes="150px"
+            sizes="112px"
             srcSet={Logo.srcSet}
             src={Logo.src}
             width={Logo.width}
             height={Logo.height}
-            alt="Logo représentant deux toits de maisons stylisés en noir avec des fenêtres blanches, au-dessus d'une courbe bleue symbolisant une rivière"
+            alt=""
           />
+          <span>
+            Stab'Alp
+            <small>
+              Laurent Pineau<i>, bâtiment d'élevage</i>
+            </small>
+          </span>
         </Link>
-        {/* <Link to={`/`}>
-        <div onClick={handleLogoClick} className="Titre-Stab">
-          Stab&apos; Alp
-        </div>
-      </Link> */}
-        <h3 className="Sous-titre-nav">
-          Laurent Pineau - Conseiller bâtiment d&apos;élevage depuis 1996
-        </h3>
-        <nav>
-          <button
-            type="button"
-            aria-label="Menu"
-            aria-expanded={menuState === "menuNav-show"}
-            aria-controls="menu-mobile"
-            onClick={handleMenuClick}
-            className={`burger ${menuState === "menuNav-show" ? "open" : ""}`}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-          <div
-            id="menu-mobile"
-            className={menuState}
-            style={{
-              background: menuState === "menuNav-show" ? "#fff" : "none",
-            }}
-          >
-            <Link to={`/prestations`} onClick={handleMenuClick}>
-              Prestations
-            </Link>
-            <Link to={`/innovations`} onClick={handleMenuClick}>
-              Innovations
-            </Link>
-            <Link to={`/realisations`} onClick={handleMenuClick}>
-              Réalisation
-            </Link>
-            <Link to={`/contact`} onClick={handleMenuClick}>
-              Contact
-            </Link>
-          </div>
+        <button
+          type="button"
+          className="burger"
+          aria-label="Menu"
+          aria-expanded={isOpen}
+          aria-controls="menu"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <i />
+          <i />
+          <i />
+        </button>
+        <nav id="menu" className={isOpen ? "menu ouvert" : "menu"} aria-label="Menu du site">
+          {pages.map(({ to, name }) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={close}>
+              {name}
+            </NavLink>
+          ))}
         </nav>
+        <a className="numero" href={TELEPHONE_LIEN}>
+          {TELEPHONE}
+        </a>
       </header>
-      <div className="desktop">
-        {" "}
-        <Link to={`/`}>
-          <div className="logo-wrapper">
-            <img
-              className="logo"
-              sizes="150px"
-              srcSet={Logo.srcSet}
-              src={Logo.src}
-              width={Logo.width}
-              height={Logo.height}
-              alt="Logo représentant deux toits de maisons stylisés en noir avec des fenêtres blanches, au-dessus d'une courbe bleue symbolisant une rivière"
-            />
-          </div>
-        </Link>
-        <nav className="desktopNav">
-          <div className={`desktopLink ${page === "home" ? "active" : ""}`}>
-            <Link to="/">
-              {page === "home" ? (
-                <img src={Home_white} className="navLogo" alt="" />
-              ) : (
-                <img src={Home} className="navLogo" alt="" />
-              )}
-              Accueil
-            </Link>
-          </div>
-          <div
-            className={`desktopLink ${page === "prestations" ? "active" : ""}`}
-          >
-            <Link to="/prestations">
-              {page === "prestations" ? (
-                <img src={Drawing_Compass_white} className="navLogo" alt="" />
-              ) : (
-                <img src={Drawing_Compass} className="navLogo" alt="" />
-              )}
-              Prestations
-            </Link>
-          </div>
-          <div
-            className={`desktopLink ${page === "innovations" ? "active" : ""}`}
-          >
-            <Link to="/innovations">
-              {page === "innovations" ? (
-                <img
-                  src={Project_Management_white}
-                  className="navLogo"
-                  alt=""
-                />
-              ) : (
-                <img src={Project_Management} className="navLogo" alt="" />
-              )}
-              Innovations
-            </Link>
-          </div>
-          <div
-            className={`desktopLink ${page === "realisations" ? "active" : ""}`}
-          >
-            <Link to="/realisations">
-              {page === "realisations" ? (
-                <img src={Farm_white} className="navLogo" alt="" />
-              ) : (
-                <img src={Farm} className="navLogo" alt="" />
-              )}
-              Réalisation
-            </Link>
-          </div>
-          <div className={`desktopLink ${page === "contact" ? "active" : ""}`}>
-            <Link to="/contact">
-              {page === "contact" ? (
-                <img src={Letter_white} className="navLogo" alt="" />
-              ) : (
-                <img src={Letter} className="navLogo" alt="" />
-              )}
-              Contact
-            </Link>
-          </div>
-        </nav>
-      </div>
+      <div className={isOpen ? "voile ouvert" : "voile"} onClick={close} />
     </>
   );
 }
