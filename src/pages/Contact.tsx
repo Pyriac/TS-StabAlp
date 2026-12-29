@@ -11,7 +11,7 @@ export const meta = () =>
 export default function Contact() {
     return (
       <>
-          <h1>Contactez Laurent Pineau, conseiller bâtiment d'élevage chez Stab' Alp</h1>
+          <h1>Contactez Laurent Pineau, conseiller bâtiment d'élevage chez Stab'Alp</h1>
   <section id="contact-details">
       <p>
         par téléphone au{" "}

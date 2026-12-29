@@ -9,10 +9,12 @@ type DetailPageProps = {
   /** Éléments de la barre de navigation du bas */
   items: { slug: string; name: string }[];
   current: { slug: string; image: ResponsiveImage[]; imageAlt: string[] };
+  /** Pages de l'autre rubrique à proposer sous le texte */
+  related: { title: string; links: { name: string; path: string }[] };
   children: ReactNode;
 };
 
-export default function DetailPage({ parent, items, current, children }: DetailPageProps) {
+export default function DetailPage({ parent, items, current, related, children }: DetailPageProps) {
   const menuRef = useRef<HTMLElement>(null);
 
   // Sur mobile la barre défile : on amène l'élément actif dans la zone visible
@@ -33,7 +35,19 @@ export default function DetailPage({ parent, items, current, children }: DetailP
         <section className="presta-section">
           <article className="presta-article-carte">
             <Carousel key={current.slug} images={current.image} alts={current.imageAlt} />
-            <div className="presta-text">{children}</div>
+            <div className="presta-text">
+              {children}
+              <nav className="voir-aussi" aria-labelledby="voir-aussi">
+                <h2 id="voir-aussi">{related.title}</h2>
+                <ul>
+                  {related.links.map(({ name, path }) => (
+                    <li key={path}>
+                      <Link to={path}>{name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
           </article>
         </section>
       </div>

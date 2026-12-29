@@ -15,14 +15,14 @@ export default function Innovations() {
         <p>
           Un bâtiment agricole est toujours réalisé sur la base de références
           établies par les organismes de développement comme les Chambres
-          d&apos;Agriculture ou l&apos;Institut de l&apos;Elevage. De nombreuses
-          publications existent sous la forme de livres très complet ou
+          d&apos;Agriculture ou l&apos;Institut de l&apos;Élevage. De nombreuses
+          publications existent sous la forme de livres très complets ou
           d&apos;articles dans la presse agricole ou sur le web.
         </p>
         <h2 className="firstTitle">... adaptées à un contexte</h2>
         <p>
           Toutefois, chaque cas est différent, car un bâtiment va voir sa
-          configuration varier dabord en fonction de ce qu&apos;on y produit
+          configuration varier d&apos;abord en fonction de ce qu&apos;on y produit
           (élevage, stockage, transformation), de la taille de l&apos;atelier, de
           l&apos;orientation du terrain par rapport au soleil et aux vents
           dominants, de la pente de la parcelle, des accès, des règles de distance

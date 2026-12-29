@@ -8,9 +8,11 @@ export type Prestation = {
   /** Un texte alternatif par image, dans le même ordre */
   imageAlt: string[];
   description: string;
+  /** Réalisations proposées en exemple ; le lien inverse en est déduit */
+  realisations: RealisationSlug[];
 };
 
-export type Realisation = Omit<Prestation, "slug"> & {
+export type Realisation = Omit<Prestation, "slug" | "realisations"> & {
   slug: RealisationSlug;
   localisation: string;
   subTitle: string;
