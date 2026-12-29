@@ -9,85 +9,104 @@
 @font-face {
   font-family: "Kadwa";
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("@fontsource/kadwa/files/kadwa-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Kadwa";
-  font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("@fontsource/kadwa/files/kadwa-latin-700-normal.woff2") format("woff2");
 }
 
-/* Reset CSS */
+:root {
+  --profond: #0f6780; /* titres, boutons, zone principale */
+  --moyen: #6dbdd4; /* zone secondaire */
+  --bleu: #239fc0;
+  --trait: #9ccad9;
+  --bord: #cfe3ea;
+  --pale: #e4f2f6;
+  --encre: #2a2d34;
+  --nuit: #1d2027;
+  --gris: #565b65;
+  --title-font: "Kadwa", Georgia, serif;
+  --main-font: "Jura", Verdana, sans-serif;
+  --barre: 60px; /* hauteur du bandeau */
+  --marge: 20px; /* espace à gauche et à droite du contenu */
+}
+
+@media (min-width: 980px) {
+  :root {
+    --barre: 80px;
+    --marge: max(40px, (100vw - 1120px) / 2);
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  min-width: 0;
 }
 
-html, body {
-  height: 100%;
-  width: 100%;
-  font-family: sans-serif;
-  line-height: 1.5;
-  background-color: #fff;
-  color: #000;
-  scroll-behavior: smooth;
+html {
+  scroll-padding-top: var(--barre);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #fff;
+  color: var(--encre);
+  font: 500 16px/1.55 var(--main-font);
 }
 
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 200%;
+h1,
+h2,
+h3 {
+  color: var(--profond);
+  font-family: var(--title-font);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 /* Les attributs width/height servent au ratio, pas à la taille affichée */
 img {
+  display: block;
+  max-width: 100%;
   height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
 }
 
 /* Repère visible pour la navigation au clavier */
 :focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
+  outline: 3px solid var(--profond);
+  outline-offset: 2px;
 }
 
-button, input, textarea, select {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  appearance: none;
+@media (min-width: 980px) {
+  body {
+    font-size: 18px;
+  }
 }
 
-ul, ol {
-  list-style: none;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-footer {
-  width: 100%;
-}
-
-:root {
-  --grey: #eeeeeb;
-  --black: #2a2d34;
-  --blue-light: #96c9dc;
-  --green: #c5e0d8;
-  --blue: #239fc0;
-  --title-font: "Kadwa", serif;
-  --main-font: "Jura", sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

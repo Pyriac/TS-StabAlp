@@ -1,0 +1,320 @@
+.tete-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 24px 14px;
+}
+
+.tete-contact img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bloc.tete-contact h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.boutons {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.boutons .lien {
+  justify-self: center;
+}
+
+.grand {
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 70px;
+  padding-inline: 14px;
+  font-size: 19px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.grand small {
+  display: block;
+  font-size: clamp(12.5px, 3.6vw, 15px);
+  font-weight: 600;
+}
+
+.grand svg {
+  flex: none;
+  width: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.coches li {
+  position: relative;
+  padding: 7px 0 7px 32px;
+}
+
+.coches li::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 5px;
+  width: 7px;
+  height: 13px;
+  box-sizing: content-box;
+  border: solid var(--bleu);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------- Zones d'intervention ---------- */
+.zones label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.zones select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 12px;
+  border: 2px solid var(--profond);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--nuit);
+  font: 600 16px var(--main-font);
+}
+
+.reponse {
+  min-height: 75px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.reponse b {
+  display: block;
+  color: var(--profond);
+  font-size: 18px;
+}
+
+.carte {
+  position: relative;
+  margin-inline: -8px;
+}
+
+.carte svg {
+  display: block;
+  width: min(100%, 520px);
+  margin: auto;
+}
+
+.carte g {
+  transition: transform 0.45s ease-out;
+}
+
+.carte path {
+  fill: #c3d0d6;
+  stroke: var(--pale);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.carte path.secondaire {
+  fill: var(--moyen);
+}
+
+.carte path.principale {
+  fill: var(--profond);
+}
+
+.carte .choisi {
+  fill: none;
+  stroke: var(--nuit);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.carte text {
+  fill: var(--nuit);
+  font: 700 15px var(--main-font);
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.carte text.principale {
+  fill: #fff;
+}
+
+.carte.pres text {
+  opacity: 1;
+}
+
+.zoom {
+  display: block;
+  min-height: 46px;
+  margin: 4px auto 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--profond);
+  font-weight: 700;
+}
+
+.bulle {
+  position: absolute;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: var(--nuit);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+  pointer-events: none;
+}
+
+.cles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.cles li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cles i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.cles .principale {
+  background: var(--profond);
+}
+
+.cles .secondaire {
+  background: var(--moyen);
+}
+
+.zones-texte {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+@media (hover: hover) {
+  .carte path:hover {
+    stroke: var(--nuit);
+    stroke-width: 2.5;
+  }
+}
+
+@media (max-width: 979px) {
+  main:has(.contact) + .pied {
+    padding-bottom: 28px; /* pas de barre du bas sur cette page */
+  }
+}
+
+@media (min-width: 980px) {
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+  }
+
+  .contact .bloc:not(.zones) {
+    padding: 0 0 0 var(--marge);
+  }
+
+  .contact .bloc.tete-contact:not(.zones) {
+    padding-top: 36px;
+  }
+
+  .tete-contact img {
+    width: 108px;
+    height: 108px;
+  }
+
+  .bloc.tete-contact h1 {
+    font-size: 31px;
+  }
+
+  .contact .boutons {
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .grand {
+    gap: 18px;
+    min-height: 82px;
+    padding-inline: 22px;
+    font-size: 20px;
+  }
+
+  .grand small {
+    font-size: clamp(15px, 1.5vw, 19px);
+  }
+
+  .grand.plein small {
+    font-size: 29px;
+    font-weight: 700;
+  }
+
+  .contact-colonne:last-child .bloc {
+    margin-block: 18px;
+  }
+
+  .contact-colonne:last-child .bloc:last-child {
+    margin-bottom: 40px;
+  }
+
+  .contact .bloc:not(.zones) h2 {
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+
+  .coches li {
+    padding-block: 4px;
+  }
+
+  .coches li::before {
+    top: 9px;
+  }
+
+  .zones {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: 32px var(--marge) 36px 44px;
+  }
+
+  .bloc.zones h2 {
+    margin-bottom: 14px;
+    font-size: 30px;
+  }
+
+  .reponse {
+    min-height: 58px;
+  }
+
+  .carte {
+    margin: 0;
+  }
+
+  .carte svg {
+    width: min(100%, 420px);
+  }
+}

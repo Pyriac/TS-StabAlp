@@ -8,13 +8,11 @@ export const meta = () => [
 
 export default function NotFound() {
   return (
-    <div className="notFoundPage">
+    <div className="bloc introuvable">
       <h1>Oups… La page que vous cherchez n’existe pas.</h1>
         <img src={Image404} alt="Page non trouvée"/>
       <p>Mais ne vous en faites pas... l'herbe est plus verte par ici</p>
-      <div className="button button-header-home rectangle marged-top button-centered">
-        <Link to="/">Retourner à l'Accueil</Link>
-      </div>
+      <Link to="/" className="btn plein">Retourner à l'accueil</Link>
     </div>
   );
-}
+}

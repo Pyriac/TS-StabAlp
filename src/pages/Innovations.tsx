@@ -1,17 +1,20 @@
+import ProjectCta from "../components/ProjectCta";
 import { pageMeta } from "../seo";
 
 export const meta = () =>
   pageMeta({
     path: "/innovations",
-    title: "Innovations bâtiment agricole – Stab'Alp | Laurent Pineau",
-    description: "Laurent Pineau propose des solutions innovantes pour la construction et la rénovation de bâtiments d’élevage.",
+    title: "Concevoir un bâtiment d'élevage en montagne | Stab'Alp",
+    description:
+      "Grange à l'étage, fosse sous la fumière, caillebotis : comment la pente et le manque de place façonnent un bâtiment d'élevage en montagne.",
   });
 
 export default function Innovations() {
     return (
       <>
-      <section className="inno-main">
-        <h1 className="inno-first_title">Des références...</h1>
+      <section className="bloc texte">
+        <h1>Concevoir un bâtiment d'élevage en montagne</h1>
+        <h2>Des références...</h2>
         <p>
           Un bâtiment agricole est toujours réalisé sur la base de références
           établies par les organismes de développement comme les Chambres
@@ -19,7 +22,7 @@ export default function Innovations() {
           publications existent sous la forme de livres très complets ou
           d&apos;articles dans la presse agricole ou sur le web.
         </p>
-        <h2 className="firstTitle">... adaptées à un contexte</h2>
+        <h2>... adaptées à un contexte</h2>
         <p>
           Toutefois, chaque cas est différent, car un bâtiment va voir sa
           configuration varier d&apos;abord en fonction de ce qu&apos;on y produit
@@ -32,7 +35,7 @@ export default function Innovations() {
           parfait exemple de toutes ces contraintes qui font qu&apos;un bâtiment
           réussi est forcément adapté au site.
         </p>
-        <h2 className="firstTitle">où l&apos;innovation a toute sa place</h2>
+        <h2>... où l&apos;innovation a toute sa place</h2>
         <p>
           Pour concevoir un bâtiment agricole, il faut donc bénéficier de
           références et s&apos;adapter au site. C&apos;est pourquoi on retrouve en
@@ -56,7 +59,8 @@ export default function Innovations() {
           très bien réparti.
         </p>
         </section>
+        <ProjectCta title="Votre terrain a ses contraintes ?" />
       </>
     );
   }
-  
+  

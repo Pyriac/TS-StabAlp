@@ -9,7 +9,7 @@ export const meta = () =>
 
 export default function MentionsLegales() {
   return (
-    <div className="mentions-container">
+    <div className="bloc texte">
       <h1>Mentions Légales</h1>
       <h2>Éditeur du site</h2>
         <p>
@@ -50,4 +50,4 @@ export default function MentionsLegales() {
         </p>
     </div>
   );
-}
+}

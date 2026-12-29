@@ -2,26 +2,17 @@ import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
 import NavBar from "./components/NavBar";
-import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ActionBar from "./components/ActionBar";
 
-// Tous les styles sont chargés ici, dans cet ordre : plusieurs règles sont globales
-// (section, article, h1...) et doivent s'appliquer à toutes les pages.
-import "./assets/styles/navBar.css";
-import "./assets/styles/header.css";
-import "./assets/styles/footer.css";
-import "./assets/styles/App.css";
-import "./assets/styles/titles.css";
-import "./assets/styles/home.css";
-import "./assets/styles/button.css";
+// Tous les styles sont chargés ici, dans cet ordre, pour toutes les pages.
 import "./index.css";
-import "./assets/styles/prestations.css";
+import "./assets/styles/layout.css";
 import "./assets/styles/cards.css";
-import "./assets/styles/progress.css";
-import "./assets/styles/popUp.css";
-import "./assets/styles/innovations.css";
-import "./assets/styles/iframe.css";
-import "./assets/styles/notFound.css";
+import "./assets/styles/home.css";
+import "./assets/styles/detail.css";
+import "./assets/styles/contact.css";
+import "./assets/styles/text.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -47,10 +38,10 @@ export default function App() {
     <div id="root">
       <NavBar />
       <main>
-        <Header />
         <Outlet />
-        <Footer />
       </main>
+      <Footer />
+      <ActionBar />
     </div>
   );
 }

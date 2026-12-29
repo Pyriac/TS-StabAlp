@@ -8,7 +8,7 @@ import type { Plugin } from 'vite'
 // Largeurs générées selon le suffixe d'import (ex. "./photo.webp?photo").
 // Les originaux du dossier src/assets/images ne sont jamais envoyés au navigateur.
 const presets: Record<string, number[]> = {
-  photo: [640, 960, 1600], // carrousels (la plus grande sert à la popup)
+  photo: [320, 640, 960, 1600], // vignettes, cartes, galeries et plein écran
   hero: [960, 1400, 1840], // grande image de l'accueil
   portrait: [300, 500, 750],
   logo: [150, 300, 450],
