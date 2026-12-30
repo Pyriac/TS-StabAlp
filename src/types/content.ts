@@ -14,6 +14,8 @@ export type Prestation = {
   slug: PrestationSlug;
   /** Nom court, pour les cartes et les liens */
   name: string;
+  /** Partie de la page Prestations où elle est rangée */
+  groupe: "conception" | "dossiers";
   /** Titre de la page */
   titre: string;
   seo: Seo;

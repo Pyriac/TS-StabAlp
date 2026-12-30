@@ -255,12 +255,10 @@
 .reperes {
   display: grid;
   gap: 14px;
-  margin-top: 24px;
-}
-
-.reperes div {
-  padding-left: 16px;
-  border-left: 3px solid var(--moyen);
+  margin: 18px 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--pale);
 }
 
 .reperes dt {
@@ -344,6 +342,17 @@
     padding: 0 var(--marge) 48px;
   }
 
+  /* Les photos accompagnent la lecture, et tiennent dans la hauteur de l'écran */
+  .photos-bloc {
+    position: sticky;
+    top: calc(var(--barre) + 24px);
+    align-self: start;
+  }
+
+  .galerie .photos img {
+    max-height: max(280px, 100vh - var(--barre) - 210px);
+  }
+
   .retour {
     grid-column: 1 / -1;
     justify-self: start;
@@ -376,7 +385,8 @@
 
   .vignettes {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, calc((100% - 50px) / 6));
     gap: 10px;
   }
 
@@ -418,6 +428,10 @@
 
   .fiche h1 {
     font-size: 36px;
+  }
+
+  .reperes {
+    padding: 22px 24px;
   }
 
   .fiche .lieu {

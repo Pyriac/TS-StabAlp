@@ -10,6 +10,8 @@ export type CardProps = {
   /** Plan ou formulaire : affiché en entier sur fond blanc au lieu d'être recadré */
   isDocument?: boolean;
   heading?: "h2" | "h3";
+  /** Sur téléphone : petite image à gauche du texte */
+  isCompact?: boolean;
   eager?: boolean;
 };
 
@@ -20,14 +22,18 @@ export default function Card({
   image,
   isDocument = false,
   heading: Heading = "h2",
+  isCompact = false,
   eager = false,
 }: CardProps) {
+  const className = ["carte-lien", isDocument && "document", isCompact && "compacte"]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <Link to={to} className={isDocument ? "carte-lien document" : "carte-lien"}>
+    <Link to={to} className={className}>
       <span className="carte-photo">
         {/* alt vide : le titre du lien dit déjà ce que montre la photo */}
         <img
-          sizes="(min-width: 980px) 360px, (min-width: 640px) 45vw, 90vw"
+          sizes={`(min-width: 980px) 360px, ${isCompact ? "116px" : "(min-width: 640px) 45vw, 90vw"}`}
           srcSet={image.srcSet}
           src={image.src}
           width={image.width}

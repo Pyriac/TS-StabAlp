@@ -35,7 +35,6 @@ export default function PrestationDetail() {
     <>
       <DetailPage parent={parent} slug={slug} photos={photos} isDocument={slug !== "dexel"}>
         <h1>{titre}</h1>
-        <p>{description}</p>
         <dl className="reperes">
           <div>
             <dt>Pour qui</dt>
@@ -50,6 +49,7 @@ export default function PrestationDetail() {
             <dd>{recu}</dd>
           </div>
         </dl>
+        <p>{description}</p>
       </DetailPage>
       <section className="bloc">
         <h2>Des réalisations à découvrir</h2>

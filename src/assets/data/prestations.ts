@@ -1,8 +1,8 @@
 import type { Prestation } from "../../types/content";
 import permisImage from "../images/stab_permis.webp?photo";
 import dexelImage from "../images/DEXEL_stab.webp?photo";
-import defaultImage from "../images/defaultImage_Stab.png?photo";
 import installationClassee1 from "../images/installation-classee1.webp?photo";
+import planDeMasse from "../images/plan-de-masse-50m.webp?photo";
 import plan1 from "../images/plan1.webp?photo";
 import plan2 from "../images/plan2.webp?photo";
 import plan3 from "../images/plan3.webp?photo";
@@ -13,10 +13,40 @@ import esquisse3 from "../images/esquisse3.webp?photo";
 import chiffrage1 from "../images/chiffrage1.webp?photo";
 import chiffrage2 from "../images/chiffrage2.webp?photo";
 
+// Dans l'ordre où un projet en a besoin
 const prestations: Prestation[] = [
+  {
+    slug: "diagnostic-de-site",
+    name: "Diagnostic de site",
+    groupe: "conception",
+    titre: "Diagnostic de site : ce que votre terrain permet de construire",
+    seo: {
+      title: "Diagnostic de site et mise aux normes d'élevage | Stab'Alp",
+      description:
+        "Distances aux habitations, cours d'eau et routes, urbanisme, stockage du fumier et du lisier : l'état des lieux avant de construire ou de se mettre aux normes.",
+    },
+    photos: [
+      {
+        image: planDeMasse,
+        legende: "Détail d'un plan de masse : le cercle de 50 m tracé autour d'une maison voisine.",
+      },
+    ],
+    resume: "L'état des lieux des contraintes, avant de construire.",
+    description:
+      "Le diagnostic de site fait le point sur les contraintes réglementaires, environnementales et urbanistiques auxquelles sont soumis les bâtiments de l'exploitation. C'est un état des lieux le plus exhaustif possible concernant les distances d'implantation des bâtiments par rapport aux habitations, aux cours d'eau, aux routes... Il permet aussi de vérifier si vos ouvrages de stockage de fumier ou de lisier présentent les durées nécessaires ou les capacités à réaliser lors d'un projet de construction neuve ou de mise aux normes.",
+    pourQui: "Les éleveurs qui cherchent où construire, ou qui doivent se mettre aux normes.",
+    quand: "Au début du projet, avant de choisir l'emplacement.",
+    recu: "Un état des lieux des distances, des règles d'urbanisme et du stockage.",
+    realisations: [
+      "stabulation-hauteluce-beaufortain",
+      "stabulation-thones-aravis",
+      "etable-entravee-bourg-saint-maurice-tarentaise",
+    ],
+  },
   {
     slug: "plans-et-esquisses",
     name: "Plans et esquisses",
+    groupe: "conception",
     titre: "Plans et esquisses de votre bâtiment d'élevage",
     seo: {
       title: "Plan de stabulation et de bâtiment agricole | Stab'Alp",
@@ -47,6 +77,7 @@ const prestations: Prestation[] = [
   {
     slug: "chiffrage-estimatif",
     name: "Chiffrage estimatif",
+    groupe: "conception",
     titre: "Le chiffrage estimatif de votre bâtiment d'élevage",
     seo: {
       title: "Coût d'un bâtiment d'élevage : chiffrage estimatif | Stab'Alp",
@@ -70,32 +101,9 @@ const prestations: Prestation[] = [
     ],
   },
   {
-    slug: "permis-de-construire",
-    name: "Permis de construire",
-    titre: "Le permis de construire de votre bâtiment agricole",
-    seo: {
-      title: "Permis de construire d'un bâtiment agricole | Stab'Alp",
-      description:
-        "Dossier complet pour votre stabulation ou bâtiment agricole, avec des architectes partenaires au-delà de 800 m². Savoie, Haute-Savoie, Cantal et alentours.",
-    },
-    photos: [
-      { image: permisImage, legende: "La première page du formulaire de demande de permis de construire." },
-    ],
-    resume: "Le dossier de demande complet, il ne vous reste qu'à signer.",
-    description:
-      "Après la phase de conception du projet, je propose en partenariat avec des architectes, dessinateurs ou maîtres d'œuvre la réalisation du dossier de demande de permis de construire. Le travail en partenariat avec des architectes est obligatoire pour tous les bâtiments de plus de 800 m². Cette prestation fournit l'ensemble des éléments nécessaires pour obtenir son permis de construire. Il ne vous reste qu'à signer les formulaires !",
-    pourQui: "Les éleveurs dont le projet demande un permis de construire.",
-    quand: "Après la conception, une fois le plan définitif choisi.",
-    recu: "Le dossier de demande complet, prêt à signer.",
-    realisations: [
-      "stabulation-les-chapelles-tarentaise",
-      "stabulation-mures-albanais",
-      "chevrerie-la-riviere-enverse",
-    ],
-  },
-  {
     slug: "dexel",
     name: "DEXEL",
+    groupe: "dossiers",
     titre: "Diagnostic DEXEL : vos capacités de stockage de fumier et de lisier",
     seo: {
       title: "Diagnostic DEXEL en Savoie, Haute-Savoie et Cantal | Stab'Alp",
@@ -118,6 +126,7 @@ const prestations: Prestation[] = [
   {
     slug: "installations-classees",
     name: "Installations classées",
+    groupe: "dossiers",
     titre: "Installations classées (ICPE) : la déclaration de votre élevage",
     seo: {
       title: "Installations classées (ICPE) en élevage | Stab'Alp",
@@ -138,25 +147,28 @@ const prestations: Prestation[] = [
     ],
   },
   {
-    slug: "diagnostic-de-site",
-    name: "Diagnostic de site",
-    titre: "Diagnostic de site : ce que votre terrain permet de construire",
+    slug: "permis-de-construire",
+    name: "Permis de construire",
+    groupe: "dossiers",
+    titre: "Le permis de construire de votre bâtiment agricole",
     seo: {
-      title: "Diagnostic de site et mise aux normes d'élevage | Stab'Alp",
+      title: "Permis de construire d'un bâtiment agricole | Stab'Alp",
       description:
-        "Distances aux habitations, cours d'eau et routes, urbanisme, stockage du fumier et du lisier : l'état des lieux avant de construire ou de se mettre aux normes.",
+        "Dossier complet pour votre stabulation ou bâtiment agricole, avec des architectes partenaires au-delà de 800 m². Savoie, Haute-Savoie, Cantal et alentours.",
     },
-    photos: [{ image: defaultImage, legende: "Le logo de Stab'Alp." }],
-    resume: "L'état des lieux des contraintes, avant de construire.",
+    photos: [
+      { image: permisImage, legende: "La première page du formulaire de demande de permis de construire." },
+    ],
+    resume: "Le dossier de demande complet, il ne vous reste qu'à signer.",
     description:
-      "Le diagnostic de site fait le point sur les contraintes réglementaires, environnementales et urbanistiques auxquelles sont soumis les bâtiments de l'exploitation. C'est un état des lieux le plus exhaustif possible concernant les distances d'implantation des bâtiments par rapport aux habitations, aux cours d'eau, aux routes... Il permet aussi de vérifier si vos ouvrages de stockage de fumier ou de lisier présentent les durées nécessaires ou les capacités à réaliser lors d'un projet de construction neuve ou de mise aux normes.",
-    pourQui: "Les éleveurs qui cherchent où construire, ou qui doivent se mettre aux normes.",
-    quand: "Au début du projet, avant de choisir l'emplacement.",
-    recu: "Un état des lieux des distances, des règles d'urbanisme et du stockage.",
+      "Après la phase de conception du projet, je propose en partenariat avec des architectes, dessinateurs ou maîtres d'œuvre la réalisation du dossier de demande de permis de construire. Le travail en partenariat avec des architectes est obligatoire pour tous les bâtiments de plus de 800 m². Cette prestation fournit l'ensemble des éléments nécessaires pour obtenir son permis de construire. Il ne vous reste qu'à signer les formulaires !",
+    pourQui: "Les éleveurs dont le projet demande un permis de construire.",
+    quand: "Après la conception, une fois le plan définitif choisi.",
+    recu: "Le dossier de demande complet, prêt à signer.",
     realisations: [
-      "stabulation-hauteluce-beaufortain",
-      "stabulation-thones-aravis",
-      "etable-entravee-bourg-saint-maurice-tarentaise",
+      "stabulation-les-chapelles-tarentaise",
+      "stabulation-mures-albanais",
+      "chevrerie-la-riviere-enverse",
     ],
   },
 ];
