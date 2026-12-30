@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { Link } from "react-router";
 import Back from "../assets/images/background.webp?hero";
 import Portrait from "../assets/images/Portrait_Laurent_Pineau.jpg?portrait";
@@ -6,6 +5,7 @@ import { etapes } from "../assets/data/etapes";
 import realisations from "../assets/data/realisations";
 import type { RealisationSlug } from "../assets/data/slugs";
 import CardRail from "../components/CardRail";
+import { scrollToAnchor } from "../scroll";
 import { findByPath, pageMeta } from "../seo";
 
 export const meta = () =>
@@ -22,14 +22,6 @@ const vitrine: RealisationSlug[] = [
   "chevrerie-la-riviere-enverse",
   "stabulation-mures-albanais",
 ];
-
-const scrollToSteps = (event: MouseEvent) => {
-  const steps = document.getElementById("etapes");
-  if (!steps) return;
-  event.preventDefault();
-  const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  steps.scrollIntoView({ behavior: isCalm ? "auto" : "smooth" });
-};
 
 export default function Home() {
   return (
@@ -64,7 +56,7 @@ export default function Home() {
             Savoie, Haute-Savoie, Cantal, Haute-Loire, Lozère et Aveyron.
           </p>
           <p>Une quinzaine d'années de conseil en Savoie, indépendant depuis 2013.</p>
-          <a href="#etapes" className="btn clair" onClick={scrollToSteps}>
+          <a href="#etapes" className="btn clair" onClick={scrollToAnchor}>
             Comment ça se passe
           </a>
         </div>

@@ -12,6 +12,7 @@ import "./assets/styles/cards.css";
 import "./assets/styles/home.css";
 import "./assets/styles/detail.css";
 import "./assets/styles/contact.css";
+import "./assets/styles/innovations.css";
 import "./assets/styles/text.css";
 
 export function Layout({ children }: { children: ReactNode }) {

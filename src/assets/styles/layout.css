@@ -400,10 +400,11 @@
 }
 
 /* Les sections montent légèrement à leur arrivée (ignoré par les anciens navigateurs).
-   Pas de fondu : une section à demi visible au chargement resterait délavée. */
+   Pas de fondu : une section à demi visible au chargement resterait délavée.
+   Pas sur les solutions : le décalage fausserait l'arrivée depuis un numéro du dessin. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .bloc:not(.zones) {
+    .bloc:not(.zones, .solutions) {
       animation: entree both ease-out;
       animation-timeline: view();
       animation-range: entry 0% entry 160px;
